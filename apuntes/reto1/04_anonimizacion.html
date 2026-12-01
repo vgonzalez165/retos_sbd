@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apunte 04: Anonimización de datos — Reto 1 · Urgencias Hospitalarias | IES San Andrés</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-theme="reto1">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../index.html">Inicio</a></li>
+          <li><a href="../../reto1.html" class="active">Reto 1</a></li>
+          <li><a href="../../reto2.html">Reto 2</a></li>
+          <li><a href="../../reto3.html">Reto 3</a></li>
+          <li><a href="../../reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.2rem 0 2.8rem;">
+    <div class="hero-bg" style="background-image: url('../../assets/img/hero-reto1.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Apunte 04 · Reto 1 · Urgencias Hospitalarias
+      </div>
+      <h1>Anonimización de datos</h1>
+      <div class="hero-actions" style="margin-top: 1.25rem;">
+        <a href="../../reto1.html#apuntes" class="btn btn-primary">← Volver al Reto 1</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container challenge-layout">
+    <aside class="toc-sidebar" aria-label="Índice del apunte">
+      <div class="toc-title">Índice de contenidos</div>
+      <ul class="toc-list" id="apunte-toc">
+        <li><a href="#top">Inicio del documento</a></li>
+      </ul>
+    </aside>
+
+    <main id="top">
+      <article class="content-block md-body" id="md-render">
+        <p>Cargando apunte...</p>
+      </article>
+
+      <nav class="challenge-pager" aria-label="Navegación entre apuntes">
+        <a href="03_limpieza_datos.html" class="pager-link"><span class="pager-label">← Apunte anterior</span><span class="pager-title">03. Limpieza de datos con Pandas</span></a>
+        <a href="05_mongodb.html" class="pager-link next"><span class="pager-label">Siguiente apunte →</span><span class="pager-title">05. Bases de datos documentales (MongoDB)</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Apunte 04 · Anonimización de datos</strong>
+          <span>IES San Andrés (Villabalter) · Reto 1 · Urgencias Hospitalarias</span>
+        </div>
+      </div>
+      <div class="footer-meta"><a href="../../reto1.html#apuntes" style="color: var(--accent);">Volver al Reto 1</a></div>
+    </div>
+  </footer>
+
+  <script id="md-source" type="application/json">"```\n------------- ESPECIALIZACIÓN EN INTELIGENCIA ARTIFICIAL Y BIG DATA -------------\n---------------------------------------------------------------------------------\n\nMódulo:                     SISTEMAS DE BIG DATA\nProfesor:                   Víctor J. González\nUnidad de Trabajo:          UT02. PERSISTENCIA DOCUMENTAL, CACHÉ Y PROCESAMIENTO ETL\nReto:                       1. Sistema de triaje y trazabilidad de urgencias hospitalarias\nApartado:                   4. Anonimización de datos\nResultados de aprendizaje:  `RA1`, `RA3`\n```\n\n# 4.- Anonimización y protección de datos\n\n## 4.1. Introducción y fundamentos conceptuales\n\nLa **anonimización de datos** consiste en la transformación de datos personales de tal forma que no puedan utilizarse para identificar a ningún individuo, directa ni indirectamente. No debe considerarse una técnica fija o un interruptor binario, sino un **proceso continuo basado en la gestión del riesgo**, que integra técnicas estadísticas/criptográficas y salvaguardas organizativas para evitar la reidentificación.\n\n  ![Seudonimización vs Anonimización](imgs/anonimizacion.svg)\n\n\n### Conceptos clave: desidentificación, seudonimización y anonimización\n\nCuando hablamos de anonimización de datos, hay tres conceptos que debemos distinguir:\n\n- **Desidentificación:** consiste en la eliminación o separación de los identificadores directos más evidentes (nombres, documentos de identidad, correos electrónicos). Es el primer paso y **no equivale a anonimizar**, ya que el cruce de datos con fuentes externas de acceso público suele permitir la reidentificación inmediata.\n- **Seudonimización:** sustitución de identificadores por códigos o valores ficticios (tokens, hashes, valores cifrados). Puede ser reversible (si se conserva de forma segura una tabla de correspondencia o clave de descifrado) o irreversible. Bajo normativas como el RGPD (Reglamento General de Protección de Datos), **los datos seudonimizados siguen considerándose datos de carácter personal**, ya que el individuo aún puede ser reidentificado mediante información adicional.\n- **Anonimización:** es un proceso irreversible que garantiza de forma razonable que la probabilidad de reidentificar a una persona es prácticamente nula, protegiendo tanto contra la vinculación directa como contra deducciones indirectas.\n\nVeamos un ejemplo de cada uno de estos conceptos con los siguientes datos:\n\n|                       | Nombre y apellidos | DNI           | Edad       | CP           | Profesión            | Diagnóstico              |\n| --------------------- | ------------------ | ------------- | ---------- | ------------ | -------------------- | ------------------------ |\n| **Datos orginales**   | Carlos López Pérez | 09876543X     | 43         | 24008        | Profesor informática | Arritmia cardíaca        |\n| **Desidentificación** | *[eliminado]*      | *[eliminado]* | 43         | 24008        | Profesor informática | Arritmia cardíaca        |\n| **Seudonimización**   | `TKN-8492-AX`      | *[eliminado]* | 43         | 24008        | Profesor informática | Arritmia cardíaca        |\n| **Anonimización**     | *[eliminado]*      | *[eliminado]* | 40-49 años | León (24xxx) | Educación/Docencia   | Patología cardiovascular |\n\n\n**Desidentificación**: eliminaríamos los identificadores directos, pero mediante los cuasi-identificadores se podría reidentificar, por ejemplo, cruzando el censo con un directorio de institutos o una red social.\n**Seudonimización**: permite conservar los datos que identifican el registro (debería haber otra tabla que relacione los códigos asignados con los datos). Sigue siendo dato personal bajo RGDP.\n**Anonimización**: se eliminan los identificadores directos y, además, se aplican técnicas como generalización o supresión para que no sea posible reidentificar. Estos datos quedan fuera del ámbito de aplicación del RGPD.\n\n\n## 4.2. Tipología de variables y vectores de riesgo\n\nPara seleccionar la técnica adecuada, primero se deben categorizar los atributos del conjunto de datos y comprender los tipos de ataques o revelaciones posibles.\n\n### 4.2.1. Clasificación de las variables\n\nSegún el tipo, podemos clasificar los datos en uno de los siguientes grupos:\n\n1. **Identificadores directos:** son los atributos únicos que por sí mismos identifican unívocamente a una persona (nombre completo, DNI/NIE, número de pasaporte, correo corporativo, número de tarjeta de crédito).\n2. **Cuasi-identificadores o identificadores indirectos:** son los atributos que de forma aislada no revelan la identidad, pero que combinados entre sí o cruzados con fuentes externas permiten singularizar a un individuo (edad, sexo, código postal, profesión, puesto de trabajo, coordenadas GPS).\n3. **Atributos sensibles u objetivo:** información relevante para el análisis o negocio, pero cuya revelación genera un daño o perjuicio potencial al individuo (diagnósticos clínicos, salario, transacciones bancarias, ideología política).\n4. **Variables neutras/otras:** datos operativos o descriptivos no vinculables a personas que pueden mantenerse sin transformaciones.\n    \n### 4.2.2. Vectores de riesgo de divulgación\n\n- **Reidentificación / Revelación de identidad:** capacidad de asociar directamente a una persona real con un registro del conjunto de datos (por ejemplo, revirtiendo un seudónimo débil o cruzando cuasi-identificadores con el censo electoral).    \n- **Revelación de atributos:** deducir el valor de un atributo sensible de un individuo a partir del conjunto de datos, incluso si no se puede aislar con exactitud su fila específica (por ejemplo, si todas las personas de 45 años del código postal 28001 tienen la misma patología médica)\n- **Revelación de inferencias:** extraer conclusiones con alta probabilidad sobre una persona que ni siquiera formaba parte del dataset original, basándose en los patrones estadísticos generales revelados.\n    \n## 4.3. El proceso metodológico en 5 Pasos\n\nTodo proceso anonimización debe seguir una metodología estructurada en 5 fases:\n\n  ![Proceso de anonimización en 5 fases](imgs/pasos_anonimizacion.svg)\n\n1. **Conocer los datos:** analizar la distribución, cardinalidad, valores atípicos y clasificar cada columna en identificador directo, cuasi-identificador o dato sensible. Aplicar siempre el **principio de minimización** (eliminar cualquier variable superflua que no aporte valor al análisis).\n2. **Desidentificar:** suprimir o seudonimizar permanentemente todos los identificadores directos.\n3. **Aplicar técnicas de anonimización a cuasi-identificadores:** reducir la granularidad o introducir ruido para evitar el reensamblaje de la identidad, buscando el balance entre privacidad y utilidad.\n4. **Calcular y evaluar el riesgo:** medir la vulnerabilidad del dataset mediante métricas formales ($k$-anonimato, $l$-diversidad, unicidad).\n5. **Gestionar el riesgo residual y documentar:** registrar los parámetros empleados, las transformaciones y los controles para auditorías, manteniendo las tablas de equivalencia en repositorios cifrados independientes.\n\n\n## 4.4. Como anonimizar datos con Python\n\nA continuación se detallan las técnicas fundamentales ilustradas con código en `pandas` y librerías criptográficas.\n\n```python\nimport pandas as pd\nimport numpy as np\nimport hashlib\nimport random\n```\n\n### Técnica 1: Supresión de atributos y registros\n\nConsiste en la eliminación permanente e irreversible de columnas (identificadores directos) o de filas atípicas (outliers) que faciliten la singularización. Debe ser una eliminación real de datos, nunca un simple ocultamiento visual de columnas.\n\n```python\n# Carga de datos de ejemplo (registro de empleados)\ndf = pd.read_csv(\"2016-Report-White-House-Staff.csv\")\n\n# 1. Eliminación de identificador directo (Name) y columna sin varianza/vacía\ndf_suprimido = df.drop(columns=['Name', 'White House Review'])\n\n# 2. Supresión de registros atípicos (outliers extremos en salario)\n# Los salarios aislados de 0 o extremadamente altos son vectores de reidentificación\nq_low = df_suprimido['Salary'].quantile(0.01)\nq_high = df_suprimido['Salary'].quantile(0.99)\ndf_sin_outliers = df_suprimido[(df_suprimido['Salary'] >= q_low) & (df_suprimido['Salary'] <= q_high)]\n```\n\n### Técnica 2: Seudonimización (tokens, hashing y cifrado)\n\nSustituye identificadores directos por valores codificados. Se aplica cuando se necesita conservar la relación entre registros de un mismo individuo a lo largo del tiempo o entre diferentes tablas.\n#### A. Identificador aleatorio (tokenización)\n\nAsigna un identificador único aleatorio a cada clave.\n\n```python\n# Mapeo consistente de nombres a IDs aleatorios\nnombres_unicos = df['Name'].unique()\ntoken_map = {nombre: f\"EMP_{random.randint(100000, 999999)}\" for nombre in nombres_unicos}\n\ndf['ID_Token'] = df['Name'].map(token_map)\n```\n\n#### B. Hashing con salting\n\nLas funciones hash simples (como MD5 o SHA-256 directo) son deterministas y vulnerables a ataques de diccionario o tablas arcoíris (_rainbow tables_). Para garantizar robustez, siempre debe incorporarse un valor secreto aleatorio (**Salt**):\n\n```python\nSALT = \"ClaveSecreta2026!#\"\n\ndef generar_hash_con_salt(texto: str) -> str:\n    # Concatenar salt secreto con el identificador directo\n    texto_salado = texto + SALT\n    return hashlib.sha256(texto_salado.encode('utf-8')).hexdigest()\n\ndf['Hash_Seguro'] = df['Name'].apply(generar_hash_con_salt)\n```\n\n#### C. Cifrado reversible\n\nPermite al propietario del dato recuperar la identidad original bajo circunstancias justificadas.\n\n```python\nfrom cryptography.fernet import Fernet\n\n# Generación y resguardo seguro de la clave\nclave_secreta = Fernet.generate_key()\ncipher_suite = Fernet(clave_secreta)\n\n# Función de cifrado de campos\ndef cifrar_valor(valor: str) -> str:\n    return cipher_suite.encrypt(valor.encode('utf-8')).decode('utf-8')\n\ndf['Nombre_Cifrado'] = df['Name'].apply(cifrar_valor)\n\n# Separar y guardar la tabla de correspondencia en un medio seguro\ntabla_correspondencia = df[['Name', 'ID_Token', 'Nombre_Cifrado']]\ntabla_correspondencia.to_csv(\"mapeo_identidades_restringido.csv\", index=False)\n\n# Eliminar el nombre original del dataset de trabajo\ndf_desidentificado = df.drop(columns=['Name'])\n```\n\n### Técnica 3: Enmascaramiento de caracteres\n\nReemplaza parte de la cadena por caracteres comodín (`*` o `X`). Muy utilizado en códigos de serie, identificadores semánticos, tarjetas o direcciones IP donde preservar una parte del contexto es útil para el análisis.\n\n```python\n# Ejemplo con identificadores alfanuméricos tipo \"SLU005-01\" o \"BUE126-01\"\ndef enmascarar_codigo(codigo: str, caracteres_visibles: int = 3) -> str:\n    if pd.isna(codigo):\n        return codigo\n    return codigo[:caracteres_visibles] + \"*\" * (len(codigo) - caracteres_visibles)\n\n# Entrada: BUE126-01 -> Salida: BUE******\ndf_antenas['identificador_enmascarado'] = df_antenas['identificador'].apply(enmascarar_codigo)\n```\n\n### Técnica 4: Generalización y recodificación\n\nReduce deliberadamente la precisión de los datos agrupando valores específicos en categorías, intervalos o escalas taxonómicas más amplias.\n\n#### A. Redondeo numérico / Reducción de escala\n\n```python\n# Redondeo de salarios al millar más cercano (ej. 42.613 -> 43.000)\ndf['Salario_Redondeado'] = df['Salary'].round(-3)\n```\n\n#### B. Agrupación en rangos o intervalos (Binning)\n\n```python\n# Discretización en función de tramos salariales\nbins = [0, 50000, 100000, np.inf]\netiquetas = ['Nivel_Bajo', 'Nivel_Medio', 'Nivel_Alto']\ndf['Tramo_Salarial'] = pd.cut(df['Salary'], bins=bins, labels=etiquetas)\n```\n\n#### C. Truncamiento de valores extremos\n\nSustituye valores atípicos que queden en los extremos superior e inferior por umbrales fijos para evitar su singularización:\n\n```python\n# Ningún valor se muestra por debajo de 45.000 ni por encima de 165.000\ndf['Salario_Truncado'] = df['Salary'].clip(lower=45000, upper=165000)\n```\n\n#### D. Generalización jerárquica geográfica\n\n```python\n# Pasar de una ubicación muy granular (Calle/Municipio) a Provincia o Región\n# Se descartan las coordenadas y municipios exactos\ndf_antenas_generalizado = df_antenas.drop(columns=['latitud', 'longitud', 'municipio'])\n# Se mantiene únicamente la provincia o comunidad autónoma\n```\n\n### Técnica 5: Perturbación de datos y adición de ruido\n\nModifica ligeramente los valores numéricos o temporales añadiendo ruido o distorsión controlada, conservando la distribución estadística media sin reflejar los valores individuales exactos.\n\n```python\n# Perturbación de coordenadas geográficas (GPS)\ndef perturbar_coordenada(valor, delta_max = 0.05, decimales = 2):\n    # Añade ruido aleatorio uniforme en [-delta_max, delta_max] y redondea\n    ruido = random.uniform(-delta_max, delta_max)\n    return round(valor + ruido, decimales)\n\ndf_antenas['lat_perturbada'] = df_antenas['latitud'].apply(perturbar_coordenada)\ndf_antenas['lon_perturbada'] = df_antenas['longitud'].apply(perturbar_coordenada)\n```\n\n### Técnica 6: Intercambio de datos\n\nPermuta los valores de una columna entre diferentes registros. Esta técnica rompe la correlación entre variables a nivel de individuo, pero mantiene intactas las distribuciones marginales globales de cada atributo.\n\n```python\n# Intercambio aleatorio de la columna \"Position Title\"\n# Útil cuando no se requiere estudiar la relación entre salario y cargo específico\ndf['Cargo_Intercambiado'] = np.random.permutation(df['Position Title'].values)\n```\n\n### Técnica 7: Agregación de datos\n\nEn lugar de publicar microdatos registro a registro, se publican estadísticas resumidas (recuentos, medias, desviaciones típicas).\n\n```python\n# Agregación por departamento y categoría laboral\ndf_agregado = df.groupby(['Department', 'Status']).agg(\n    total_empleados=('Salary', 'count'),\n    salario_medio=('Salary', 'mean'),\n    salario_mediana=('Salary', 'median'),\n    desviacion=('Salary', 'std')\n).reset_index()\n\n# Regla de corte (K-umbral): Suprimir grupos con menos de 5 individuos\ndf_agregado_seguro = df_agregado[df_agregado['total_empleados'] >= 5]\n```\n\n## 4.5. Modelos formales de privacidad y métricas de riesgo\n\nPara certificar que un conjunto de datos desidentificado es verdaderamente anónimo, se deben aplicar modelos matemáticos formales de evaluación de riesgo.\n\n### 4.5.1. $k$-Anonimato\n\nUn conjunto de datos cumple **$k$-anonimato** si la información de cada individuo contenida en el dataset no puede distinguirse de al menos $k - 1$ individuos cuyos cuasi-identificadores son exactamente iguales. A cada uno de estos grupos se le denomina **clase de equivalencia**.\n\nEl objetivo es impedir la reidentificación por vinculación de identidad.\n\n```python\ndef evaluar_k_anonimato(dataframe, cuasi_identificadores):\n    \"\"\"Calcula el tamaño de la clase de equivalencia más pequeña.\"\"\"\n    tamanos_clases = dataframe.groupby(cuasi_identificadores).size()\n    return int(tamanos_clases.min())\n\n# Ejemplo: evaluar con los atributos de sexo, edad y provincia\nk_actual = evaluar_k_anonimato(df, ['Edad_Rango', 'Sexo', 'Provincia'])\nprint(f\"El dataset cumple {k_actual}-anonimato.\")\n```\n\nSi $k=1$, significa que existe al menos un registro único en la población que puede ser reidentificado con facilidad.\n\n### 4.5.2. $l$-Diversidad\n\nEl $k$-anonimato no protege contra la **revelación de atributos** si todos los miembros de una clase de equivalencia comparten el mismo valor sensible (ataque de homogeneidad).\n\nUna clase de equivalencia tiene **$l$-diversidad** si contiene al menos $l$ valores \"bien representados\" para cada atributo sensible.\n\n```python\ndef evaluar_l_diversidad(dataframe, cuasi_identificadores, atributo_sensible):\n    \"\"\"Calcula el número mínimo de valores distintos del atributo sensible en cualquier clase de equivalencia.\"\"\"\n    l_valores = dataframe.groupby(cuasi_identificadores)[atributo_sensible].nunique()\n    return int(l_valores.min())\n\nl_actual = evaluar_l_diversidad(df, ['Edad_Rango', 'Sexo', 'Provincia'], 'Diagnostico')\nprint(f\"El dataset cumple {l_actual}-diversidad.\")\n```\n\n### 4.5.3. $t$-Cercanía\n\nLa $l$-diversidad no impide ataques de inferencia cuando los valores sensibles de una clase de equivalencia tienen una distribución muy desproporcionada respecto a la población general.\n\nUna clase de equivalencia satisface **$t$-cercanía** si la distancia estadística (por ejemplo, distancia _Earth Mover's Distance_) entre la distribución del atributo sensible en esa clase y la distribución del atributo en todo el conjunto de datos no supera un umbral $t$.\n    \n      \n### 4.5.4. Privacidad Diferencial ($\\epsilon$-Differential Privacy)\n\nEs el estándar matemático moderno. Garantiza que la salida de una consulta o cálculo estadístico sobre una base de datos sea prácticamente indistinguible con o sin la presencia de los datos de cualquier individuo específico, inyectando un ruido calibrado (mecanismos de Laplace o Gaussiano) proporcional a la sensibilidad de la consulta y a un presupuesto de privacidad $\\epsilon$.\n\n  \n\n## 4.6. Ejemplo de un pipeline que integra todo el flujo de trabajo\n\nEl siguiente script integra todas las fases en un flujo de trabajo reproducible:\n\n```python\nimport pandas as pd\nimport numpy as np\n\ndef pipeline_anonimizacion(df_raw):\n    # Paso 1: Conocer y desidentificar identificadores directos\n    columnas_a_eliminar = ['Nombre', 'DNI', 'Email', 'Telefono']\n    df_proc = df_raw.drop(columns=[col for col in columnas_a_eliminar if col in df_raw.columns])\n    \n    # Paso 2: Generalizar cuasi-identificadores numéricos (Edad)\n    bins_edad = [0, 18, 30, 45, 65, 120]\n    etiquetas_edad = ['<18', '18-29', '30-44', '45-64', '65+']\n    df_proc['Edad_Generalizada'] = pd.cut(df_proc['Edad'], bins=bins_edad, labels=etiquetas_edad)\n    df_proc = df_proc.drop(columns=['Edad'])\n    \n    # Paso 3: Generalizar cuasi-identificadores geográficos (Código Postal -> Provincia)\n    # Por ejemplo, quedándonos con los 2 primeros dígitos del código postal español\n    df_proc['Provincia_Cod'] = df_proc['Codigo_Postal'].astype(str).str[:2]\n    df_proc = df_proc.drop(columns=['Codigo_Postal'])\n    \n    # Paso 4: Perturbar variables cuantitativas sensibles secundarias\n    df_proc['Ingresos_Aprox'] = df_proc['Ingresos'].apply(lambda x: round(x, -3))\n    df_proc = df_proc.drop(columns=['Ingresos'])\n    \n    # Paso 5: Filtrado de registros únicos para asegurar k-anonimato mínimo (k >= 3)\n    clases_qid = ['Edad_Generalizada', 'Provincia_Cod', 'Sexo']\n    conteos = df_proc.groupby(clases_qid)['Sexo'].transform('count')\n    df_anonimizado = df_proc[conteos >= 3].copy()\n    \n    return df_anonimizado\n```\n\n\n\n## 4.7. Matriz de decisión de técnicas\n\n| **Tipo de Variable**                        | **Técnica Primaria**                  | **Técnica Secundaria**                   | **Pérdida de Utilidad**      | **Nivel de Protección** |\n| ------------------------------------------- | ------------------------------------- | ---------------------------------------- | ---------------------------- | ----------------------- |\n| **Identificadores Directos** (DNI, Nombre)  | Supresión (Drop)                      | Seudonimización / Hashing con Salt       | Nula (para fines analíticos) | Muy Alto                |\n| **Identificadores Alfanuméricos** (Códigos) | Enmascaramiento parcial               | Tokenización determinista                | Baja                         | Medio - Alto            |\n| **Edad / Fechas**                           | Agrupación en intervalos (Binning)    | Desplazamiento de fechas (Date shifting) | Media                        | Alto                    |\n| **Ubicaciones (Dirección/GPS)**             | Reducción de granularidad (Provincia) | Perturbación con ruido estocástico       | Media - Alta                 | Alto                    |\n| **Cargos / Ocupaciones**                    | Generalización taxonómica             | Intercambio aleatorio (_Swapping_)       | Media                        | Medio                   |\n| **Salarios / Transacciones**                | Redondeo a millares                   | Top/Bottom-coding (Truncamiento)         | Baja                         | Medio - Alto            |\n\n\n## 4.8. Gobernanza y Marco Legal (RGPD)\n\n1. **Documentación del Proceso:** es obligatorio documentar las decisiones de diseño tomadas, los parámetros elegidos (por ejemplo, el valor de $k$, el ruido añadido o los tramos de agrupación) y las justificaciones del equilibrio entre privacidad y utilidad.\n2. **Custodia de Claves:** si se utiliza seudonimización o cifrado reversible, las claves criptográficas y tablas de correspondencia deben almacenarse en repositorios independientes con control de acceso estricto y auditoría de accesos.\n3. **Evaluación de Reidentificación Periódica:** los avances en potencia de cómputo y la aparición de nuevos conjuntos de datos abiertos en internet pueden volver vulnerable un dataset anonimizado tiempo atrás. Deben realizarse pruebas periódicas de reidentificación y análisis de unicidad residual."</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      const raw = JSON.parse(document.getElementById('md-source').textContent);
+      const container = document.getElementById('md-render');
+      if (typeof marked !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: false });
+        container.innerHTML = marked.parse(raw);
+      } else {
+        container.innerHTML = '<pre>' + raw.replace(/</g, '&lt;') + '</pre>';
+      }
+
+      // Wrap tables for horizontal scroll
+      container.querySelectorAll('table').forEach((tbl) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // Highlight code blocks and attach copy buttons
+      container.querySelectorAll('pre code').forEach((block) => {
+        if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+      });
+      container.querySelectorAll('pre').forEach((pre) => {
+        if (pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = '¡Copiado!';
+            setTimeout(() => (btn.textContent = 'Copiar'), 1800);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+
+      // Build dynamic TOC from h2 headings
+      const toc = document.getElementById('apunte-toc');
+      const headings = container.querySelectorAll('h2');
+      if (headings.length) {
+        toc.innerHTML = '';
+        headings.forEach((h, idx) => {
+          const id = 'sec-' + (idx + 1);
+          h.id = id;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+      }
+
+      // Lightbox on rendered images
+      const imgs = container.querySelectorAll('img');
+      if (imgs.length) {
+        const lb = document.createElement('div');
+        lb.className = 'lightbox';
+        const lbImg = document.createElement('img');
+        lb.appendChild(lbImg);
+        document.body.appendChild(lb);
+        imgs.forEach((img) => {
+          img.addEventListener('click', () => {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

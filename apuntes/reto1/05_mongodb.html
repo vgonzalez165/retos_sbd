@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apunte 05: Bases de datos documentales (MongoDB) — Reto 1 · Urgencias Hospitalarias | IES San Andrés</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-theme="reto1">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../index.html">Inicio</a></li>
+          <li><a href="../../reto1.html" class="active">Reto 1</a></li>
+          <li><a href="../../reto2.html">Reto 2</a></li>
+          <li><a href="../../reto3.html">Reto 3</a></li>
+          <li><a href="../../reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.2rem 0 2.8rem;">
+    <div class="hero-bg" style="background-image: url('../../assets/img/hero-reto1.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Apunte 05 · Reto 1 · Urgencias Hospitalarias
+      </div>
+      <h1>Bases de datos documentales (MongoDB)</h1>
+      <div class="hero-actions" style="margin-top: 1.25rem;">
+        <a href="../../reto1.html#apuntes" class="btn btn-primary">← Volver al Reto 1</a>
+        
+      </div>
+    </div>
+  </section>
+
+  <div class="container challenge-layout">
+    <aside class="toc-sidebar" aria-label="Índice del apunte">
+      <div class="toc-title">Índice de contenidos</div>
+      <ul class="toc-list" id="apunte-toc">
+        <li><a href="#top">Inicio del documento</a></li>
+      </ul>
+    </aside>
+
+    <main id="top">
+      <article class="content-block md-body" id="md-render">
+        <p>Cargando apunte...</p>
+      </article>
+
+      <nav class="challenge-pager" aria-label="Navegación entre apuntes">
+        <a href="04_anonimizacion.html" class="pager-link"><span class="pager-label">← Apunte anterior</span><span class="pager-title">04. Anonimización de datos</span></a>
+        <a href="06_redis.html" class="pager-link next"><span class="pager-label">Siguiente apunte →</span><span class="pager-title">06. Bases de datos clave-valor (Redis)</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Apunte 05 · Bases de datos documentales (MongoDB)</strong>
+          <span>IES San Andrés (Villabalter) · Reto 1 · Urgencias Hospitalarias</span>
+        </div>
+      </div>
+      <div class="footer-meta"><a href="../../reto1.html#apuntes" style="color: var(--accent);">Volver al Reto 1</a></div>
+    </div>
+  </footer>
+
+  <script id="md-source" type="application/json">"```\n------------- ESPECIALIZACIÓN EN INTELIGENCIA ARTIFICIAL Y BIG DATA -------------\n---------------------------------------------------------------------------------\n\nMódulo:                     SISTEMAS DE BIG DATA\nProfesor:                   Víctor J. González\nUnidad de Trabajo:          UT02. PERSISTENCIA DOCUMENTAL, CACHÉ Y PROCESAMIENTO ETL\nApartado:                   5.- MongoDB\nResultados de aprendizaje:  ?\n```\n\n# 5. Introducción a MongoDB con Python (`PyMongo`)\n\n## 5.1. El paradigma NoSQL y las bases de datos documentales\n\nEn proyectos de Inteligencia Artificial y Big Data es habitual trabajar con datos semiestructurados (respuestas de APIs en formato JSON, logs de servidores, telemetría de sensores IoT o metadatos de entrenamientos) que cambian de estructura con frecuencia o crecen a gran velocidad. Las bases de datos relacionales (SQL) imponen esquemas rígidos y operaciones `JOIN` costosas al escalar en múltiples servidores.\n\n**MongoDB** es una base de datos **NoSQL orientada a documentos** diseñada para resolver estos cuellos de botella mediante tres características clave de almacenamiento:\n\n1. **Almacenamiento en formato BSON (Binary JSON):** Aunque interactuamos con los datos como si fueran objetos JSON o diccionarios de Python, internamente MongoDB los guarda en **BSON**, una representación binaria que:\n   - Es mucho más rápida de recorrer e indexar que un archivo de texto plano.\n   - Amplía los tipos de datos nativos de JSON añadiendo fechas (`Date`), identificadores únicos (`ObjectId`), datos binarios (`BinData`) y números de distinta precisión (`Int32`, `Int64`, `Decimal128`).\n2. **Esquema flexible (*Schema-less* / Polimórfico):** Los documentos dentro de una misma colección no están obligados a tener exactamente las mismas claves ni los mismos tipos de datos. Puedes añadir nuevos campos a los registros nuevos sin necesidad de ejecutar un `ALTER TABLE` ni bloquear la base de datos.\n3. **Localidad del dato (Desnormalización):** Mientras que en SQL se divide la información en múltiples tablas para evitar duplicidades, en MongoDB **los datos que se consultan juntos se almacenan juntos** (mediante listas y subdocumentos anidados). Esto permite recuperar toda la información de una entidad en una única lectura de disco, evitando cruces (`JOIN`) y facilitando el particionado horizontal (*Sharding*) entre varios nodos.\n\n### Equivalencia conceptual: SQL vs. MongoDB vs. Python\n\n| Mundo Relacional (SQL)         | Mundo MongoDB                                          | Equivalente en Python                   |\n| ------------------------------ | ------------------------------------------------------ | --------------------------------------- |\n| Base de Datos (*Database*)     | Base de Datos (*Database*)                             | Objeto `Database`                       |\n| Tabla (*Table*)                | Colección (*Collection*)                               | Objeto `Collection`                     |\n| Fila / Registro (*Row*)        | Documento BSON (*Document*)                            | Diccionario (`dict`)                    |\n| Columna (*Column*)             | Campo / Clave (*Field*)                                | Clave del diccionario (`key`)           |\n| Clave Primaria (`PRIMARY KEY`) | Campo `_id` (obligatorio, tipo `ObjectId` por defecto) | Clave `\"_id\"`                           |\n| `JOIN` entre tablas            | Documentos embebidos (anidados) o etapa `$lookup`      | Diccionarios/listas dentro de un `dict` |\n\n\n## 5.2. Conexión desde Python con `PyMongo`\n\nPara conectar Python con MongoDB utilizamos la librería oficial `pymongo`. La gran ventaja para el desarrollo en Python es que **los documentos se manipulan directamente como diccionarios nativos (`dict`)**.\n\n```bash\npip install pymongo pandas\n\n```\n\n### Creación perezosa (*Lazy Creation*)\n\nEn MongoDB no existe una sentencia obligatoria equivalente a `CREATE DATABASE` o `CREATE TABLE`. Tú referencias la base de datos y la colección en tu código, y MongoDB las creará físicamente en disco en el instante en que insertes el primer documento.\n\n```python\nfrom pymongo import MongoClient\n\n# 1. Conectar al servidor (por defecto en localhost, puerto 27017)\nclient = MongoClient(\"mongodb://localhost:27017/\")\n\n# 2. Seleccionar (o referenciar para crear) la base de datos\ndb = client[\"ia_bigdata_db\"]\n\n# 3. Seleccionar (o referenciar para crear) la colección\ncoleccion_sensores = db[\"lecturas_iot\"]\n\n```\n\n## 5.3. Operaciones CRUD básicas\n\nImagina que estamos almacenando lecturas de dispositivos IoT repartidos por una planta industrial para un posterior modelo de mantenimiento predictivo.\n\n### 5.3.1. Inserción de datos (`Create`)\n\nSi no especificamos el campo `\"_id\"`, MongoDB generará automáticamente un `ObjectId` único de 12 bytes (que incluye una marca temporal de creación).\n\n```python\nfrom datetime import datetime\n\n# Insertar un único documento: insert_one()\nlectura = {\n    \"sensor_id\": \"TEMP-01\",\n    \"zona\": \"Sala Servidores\",\n    \"temperatura\": 24.5,\n    \"humedad\": 45,\n    \"alertas\": [\"revision_anual\"],\n    \"ubicacion\": {\"planta\": 1, \"rack\": \"A2\"}, # Subdocumento anidado\n    \"fecha\": datetime.now()\n}\n\nresultado = coleccion_sensores.insert_one(lectura)\nprint(f\"Documento insertado con ID: {resultado.inserted_id}\")\n\n# Insertar múltiples documentos en bloque (mucho más eficiente en Big Data): insert_many()\nlote_lecturas = [\n    {\"sensor_id\": \"TEMP-01\", \"zona\": \"Sala Servidores\", \"temperatura\": 28.2, \"humedad\": 42, \"estado\": \"OK\"},\n    {\"sensor_id\": \"TEMP-02\", \"zona\": \"Almacén\", \"temperatura\": 19.0, \"humedad\": 60, \"estado\": \"OK\"},\n    {\"sensor_id\": \"TEMP-03\", \"zona\": \"Sala Servidores\", \"temperatura\": 35.8, \"humedad\": 38, \"estado\": \"CRITICO\"},\n    {\"sensor_id\": \"TEMP-02\", \"zona\": \"Almacén\", \"temperatura\": 21.4, \"humedad\": 58, \"estado\": \"OK\"}\n]\n\ncoleccion_sensores.insert_many(lote_lecturas)\n\n```\n\n### 5.3.2. Consultas básicas (`Read`)\n\nPara consultar usamos `find_one()` (devuelve un único diccionario o `None`) y `find()` (devuelve un **cursor iterable**).\n\n> **Nota importante de rendimiento:** `find()` no descarga todos los documentos de golpe a la memoria RAM de Python; devuelve un objeto `Cursor` que va pidiendo los datos al servidor a medida que lo recorres en un bucle o lo conviertes en lista.\n\n```python\n# 1. Obtener un solo documento que cumpla el filtro\ndoc = coleccion_sensores.find_one({\"sensor_id\": \"TEMP-03\"})\nprint(doc)\n\n# 2. Obtener todos los documentos de una zona (filtro de igualdad)\ncursor = coleccion_sensores.find({\"zona\": \"Sala Servidores\"})\nfor documento in cursor:\n    print(documento)\n\n```\n\n#### Proyecciones (Seleccionar qué campos devolver)\n\nEn Ciencia de Datos no queremos traer campos pesados innecesarios por la red. El segundo argumento de `find(filtro, proyeccion)` indica con `1` los campos a incluir y con `0` los campos a excluir:\n\n```python\n# Equivalente a: SELECT sensor_id, temperatura FROM lecturas_iot WHERE zona = 'Sala Servidores'\n# Nota: _id siempre se devuelve por defecto salvo que pongamos explícitamente \"_id\": 0\ncursor = coleccion_sensores.find(\n    {\"zona\": \"Sala Servidores\"},                  # Filtro (WHERE)\n    {\"_id\": 0, \"sensor_id\": 1, \"temperatura\": 1}  # Proyección (SELECT)\n)\nprint(list(cursor))\n\n```\n\n#### Operadores de comparación y lógicos\n\nEn MongoDB los operadores empiezan por el símbolo `$` y se expresan como un diccionario anidado dentro del campo a evaluar:\n\n| Operador       | Significado                                   | Ejemplo de sintaxis                                              |\n| -------------- | --------------------------------------------- | ---------------------------------------------------------------- |\n| `$eq` / `$ne`  | Igual a / Distinto de                         | `{\"estado\": {\"$ne\": \"OK\"}}`                                      |\n| `$gt` / `$gte` | Mayor que / Mayor o igual que                 | `{\"temperatura\": {\"$gt\": 25}}`                                   |\n| `$lt` / `$lte` | Menor que / Menor o igual que                 | `{\"humedad\": {\"$lte\": 50}}`                                      |\n| `$in` / `$nin` | Dentro de una lista / No en lista             | `{\"sensor_id\": {\"$in\": [\"TEMP-01\", \"TEMP-02\"]}}`                 |\n| `$exists`      | Comprueba si el campo existe en el documento  | `{\"alertas\": {\"$exists\": True}}`                                 |\n| `$or`          | Condición lógica OR (recibe lista de filtros) | `{\"$or\": [{\"temperatura\": {\"$gt\": 30}}, {\"estado\": \"CRITICO\"}]}` |\n\n```python\n# Ejemplo: Lecturas de \"Sala Servidores\" con temperatura superior a 25 grados (AND implícito)\nfiltro = {\n    \"zona\": \"Sala Servidores\",\n    \"temperatura\": {\"$gt\": 25}\n}\n\n# Ordenar por temperatura descendente (-1) y limitar a los 5 primeros\nresultados = coleccion_sensores.find(filtro).sort(\"temperatura\", -1).limit(5)\n\nfor r in resultados:\n    print(r)\n\n```\n\n*Nota sobre subdocumentos:* Para filtrar por un campo dentro de un diccionario anidado se usa la **notación de punto** entre comillas: `{\"ubicacion.planta\": 1}`.\n\n### 5.3.3. Actualización y Borrado (`Update` y `Delete`)\n\nPara modificar documentos sin sobrescribirlos por completo se utilizan operadores de actualización como `$set` (asignar o crear un campo) o `$inc` (incrementar un valor numérico).\n\n```python\n# Actualizar un documento: cambiar el estado y añadir un campo \"revisado\"\ncoleccion_sensores.update_one(\n    {\"sensor_id\": \"TEMP-03\", \"estado\": \"CRITICO\"},         # Filtro de búsqueda\n    {\"$set\": {\"estado\": \"EN_REVISION\", \"revisado\": True}}  # Modificación a aplicar\n)\n\n# Incrementar en +0.5 la temperatura de todos los sensores del Almacén (calibración)\ncoleccion_sensores.update_many(\n    {\"zona\": \"Almacén\"},\n    {\"$inc\": {\"temperatura\": 0.5}}\n)\n\n# Eliminar documentos que cumplan una condición\ncoleccion_sensores.delete_many({\"estado\": \"DESCARTADO\"})\n\n```\n\n\n## 5.4. El Framework de Agregación (`aggregate`)\n\nCuando necesitamos agrupar datos, calcular estadísticas o transformar estructuras antes de entrenar un modelo, no es eficiente descargar millones de documentos a Python para procesarlos. En su lugar, usamos un **Pipeline de Agregación** que se ejecuta directamente en el motor de MongoDB (escrito en C++).\n\nUn *pipeline* es una **lista de Python (`[...]`)** donde cada elemento es un diccionario que representa una **etapa** (*stage*). Los documentos entran en la primera etapa, se transforman o filtran, y el resultado pasa a la siguiente etapa como en una tubería de Linux.\n\n### Etapas más utilizadas\n\n1. **`$match`**: Filtra documentos (equivalente a `WHERE`). Se coloca siempre lo más arriba posible para reducir el volumen de datos a procesar en las siguientes etapas y aprovechar los índices.\n2. **`$group`**: Agrupa documentos por un criterio obligatorio llamado `\"_id\"` (equivalente a `GROUP BY`) y permite aplicar acumuladores matemáticos:\n    - `{\"$sum\": 1}` (contar elementos) o `{\"$sum\": \"$campo\"}` (sumar valores).\n    - `{\"$avg\": \"$campo\"}` (media), `{\"$max\": \"$campo\"}` (máximo), `{\"$min\": \"$campo\"}` (mínimo).\n    - *Importante:* Cuando referenciamos el valor de un campo existente a la derecha de los dos puntos, su nombre debe llevar el prefijo `$` (ej. `\"$temperatura\"`).\n3. **`$project`**: Renombra, oculta o crea nuevos campos calculados en la salida.\n4. **`$sort`** y **`$limit`**: Ordenan (`1` ascendente, `-1` descendente) y recortan los documentos resultantes.\n\n### Ejemplo práctico de agregación en Python\n\nQueremos obtener, solo para los sensores que tengan el campo `\"temperatura\"`, la **temperatura media, la máxima y el total de lecturas registradas por cada zona**, ordenadas de mayor a menor temperatura media:\n\n```python\npipeline = [\n    # Etapa 1: Filtrar solo documentos válidos con temperatura mayor a 0\n    {\n        \"$match\": {\n            \"temperatura\": {\"$gt\": 0}\n        }\n    },\n    # Etapa 2: Agrupar por el campo \"zona\" y calcular métricas\n    {\n        \"$group\": {\n            \"_id\": \"$zona\",                                 # Campo de agrupación (GROUP BY zona)\n            \"temp_media\": {\"$avg\": \"$temperatura\"},         # AVG(temperatura)\n            \"temp_maxima\": {\"$max\": \"$temperatura\"},        # MAX(temperatura)\n            \"total_lecturas\": {\"$sum\": 1}                   # COUNT(*)\n        }\n    },\n    # Etapa 3: Ordenar por temperatura media de mayor a menor\n    {\n        \"$sort\": {\n            \"temp_media\": -1\n        }\n    },\n    # Etapa 4 (Opcional): Formatear la salida para que sea más limpia\n    {\n        \"$project\": {\n            \"_id\": 0,\n            \"zona\": \"$_id\",\n            \"temp_media\": {\"$round\": [\"$temp_media\", 2]},   # Redondear a 2 decimales\n            \"temp_maxima\": 1,\n            \"total_lecturas\": 1\n        }\n    }\n]\n\n# Ejecutar el pipeline\nresultado_agregacion = coleccion_sensores.aggregate(pipeline)\n\nfor fila in resultado_agregacion:\n    print(fila)\n\n```\n\n**Salida esperada:**\n\n```python\n{'temp_maxima': 35.8, 'total_lecturas': 3, 'zona': 'Sala Servidores', 'temp_media': 29.5}\n{'temp_maxima': 21.9, 'total_lecturas': 2, 'zona': 'Almacén', 'temp_media': 20.7}\n\n```\n\n## 5.5. Integración con Pandas \n\nComo tanto `find()` como `aggregate()` devuelven cursores de diccionarios de Python, transformarlos en un `DataFrame` de **Pandas** para análisis exploratorio o entrenamiento con `Scikit-Learn` es inmediato:\n\n```python\nimport pandas as pd\n\n# 1. Ejecutar consulta o agregación (excluyendo _id si no aporta valor al modelo)\ncursor = coleccion_sensores.find(\n    {\"temperatura\": {\"$exists\": True}},\n    {\"_id\": 0, \"sensor_id\": 1, \"zona\": 1, \"temperatura\": 1, \"humedad\": 1}\n)\n\n# 2. Convertir el cursor en lista y pasarlo directamente a Pandas\ndf = pd.DataFrame(list(cursor))\n\nprint(df.head())\n\n```"</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      const raw = JSON.parse(document.getElementById('md-source').textContent);
+      const container = document.getElementById('md-render');
+      if (typeof marked !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: false });
+        container.innerHTML = marked.parse(raw);
+      } else {
+        container.innerHTML = '<pre>' + raw.replace(/</g, '&lt;') + '</pre>';
+      }
+
+      // Wrap tables for horizontal scroll
+      container.querySelectorAll('table').forEach((tbl) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // Highlight code blocks and attach copy buttons
+      container.querySelectorAll('pre code').forEach((block) => {
+        if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+      });
+      container.querySelectorAll('pre').forEach((pre) => {
+        if (pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = '¡Copiado!';
+            setTimeout(() => (btn.textContent = 'Copiar'), 1800);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+
+      // Build dynamic TOC from h2 headings
+      const toc = document.getElementById('apunte-toc');
+      const headings = container.querySelectorAll('h2');
+      if (headings.length) {
+        toc.innerHTML = '';
+        headings.forEach((h, idx) => {
+          const id = 'sec-' + (idx + 1);
+          h.id = id;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+      }
+
+      // Lightbox on rendered images
+      const imgs = container.querySelectorAll('img');
+      if (imgs.length) {
+        const lb = document.createElement('div');
+        lb.className = 'lightbox';
+        const lbImg = document.createElement('img');
+        lb.appendChild(lbImg);
+        document.body.appendChild(lb);
+        imgs.forEach((img) => {
+          img.addEventListener('click', () => {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f9fb"/>
+      <stop offset="100%" stop-color="#e8f4f8"/>
+    </linearGradient>
+    <filter id="psh" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#06212e" flood-opacity="0.08"/>
+    </filter>
+    <marker id="parr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="parrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="18" fill="url(#pbg)"/>
+  <text x="480" y="36" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0891b2" letter-spacing="1.2">PROCESO DE ANONIMIZACIÓN EN 5 FASES</text>
+
+  <!-- Step 1 -->
+  <g filter="url(#psh)">
+    <rect x="44" y="62" width="246" height="106" rx="14" fill="#ffffff" stroke="#b6dde7" stroke-width="1.5"/>
+  </g>
+  <rect x="62" y="78" width="32" height="32" rx="9" fill="#0891b2"/>
+  <text x="78" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#ffffff">1</text>
+  <text x="104" y="99" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#06212e">Conocer los datos</text>
+  <text x="62" y="132" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">Identificar atributos directos,</text>
+  <text x="62" y="150" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">cuasi-identificadores y sensibles.</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="290" y1="115" x2="346" y2="115" stroke="#0891b2" stroke-width="2.5" marker-end="url(#parr)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#psh)">
+    <rect x="357" y="62" width="246" height="106" rx="14" fill="#ffffff" stroke="#b6dde7" stroke-width="1.5"/>
+  </g>
+  <rect x="375" y="78" width="32" height="32" rx="9" fill="#0891b2"/>
+  <text x="391" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#ffffff">2</text>
+  <text x="417" y="99" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#06212e">Desidentificar directos</text>
+  <text x="375" y="132" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">Suprimir nombres y aplicar hash</text>
+  <text x="375" y="150" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">criptográfico con salt (HMAC).</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="603" y1="115" x2="659" y2="115" stroke="#0891b2" stroke-width="2.5" marker-end="url(#parr)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#psh)">
+    <rect x="670" y="62" width="246" height="106" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  </g>
+  <rect x="688" y="78" width="32" height="32" rx="9" fill="#059669"/>
+  <text x="704" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#ffffff">3</text>
+  <text x="730" y="99" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#06212e">Aplicar técnicas QID</text>
+  <text x="688" y="132" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">Generalizar rangos de edad,</text>
+  <text x="688" y="150" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">códigos postales y fechas.</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M 793 168 L 793 256 Q 793 272 777 272 L 664 272" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#parrG)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#psh)">
+    <rect x="380" y="218" width="274" height="106" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  </g>
+  <rect x="398" y="234" width="32" height="32" rx="9" fill="#059669"/>
+  <text x="414" y="255" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#ffffff">4</text>
+  <text x="440" y="255" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#06212e">Evaluar riesgo (k-anonimato)</text>
+  <text x="398" y="288" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">Comprobar clases de equivalencia y</text>
+  <text x="398" y="306" font-family="Inter, sans-serif" font-size="12.5" fill="#475569">probabilidad de reidentificación.</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="380" y1="272" x2="324" y2="272" stroke="#059669" stroke-width="2.5" marker-end="url(#parrG)"/>
+
+  <!-- Step 5 -->
+  <g filter="url(#psh)">
+    <rect x="44" y="218" width="270" height="106" rx="14" fill="#06212e"/>
+  </g>
+  <rect x="62" y="234" width="32" height="32" rx="9" fill="#10b981"/>
+  <text x="78" y="255" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#ffffff">5</text>
+  <text x="104" y="255" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">Gestionar riesgo residual</text>
+  <text x="62" y="288" font-family="Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Documentar medidas técnicas,</text>
+  <text x="62" y="306" font-family="Inter, sans-serif" font-size="12.5" fill="#cbd5e1">control de acceso y auditoría.</text>
+</svg>

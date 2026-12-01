@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+  <defs>
+    <linearGradient id="bgNeo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrWrite" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrRead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="18" fill="url(#bgNeo)"/>
+  <rect x="1" y="1" width="958" height="438" rx="17" fill="none" stroke="#10b981" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#10b981" letter-spacing="1.4">APUNTE 02 · ARQUITECTURA DE CLÚSTER NEO4J</text>
+  <text x="36" y="68" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">Protocolo Bolt, Core Servers y Read Replicas</text>
+
+  <!-- Client App + Driver -->
+  <rect x="40" y="164" width="144" height="104" rx="14" fill="#141f38" stroke="#22d3ee" stroke-width="2"/>
+  <text x="112" y="206" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#ffffff">Graph App</text>
+  <text x="112" y="228" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8">Python / Cypher</text>
+  <rect x="184" y="176" width="54" height="80" rx="10" fill="#f59e0b"/>
+  <text x="211" y="221" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#070b14" transform="rotate(-90 211 216)">DRIVER</text>
+
+  <!-- BOLT label -->
+  <rect x="262" y="198" width="76" height="26" rx="13" fill="#070b14" stroke="#f59e0b" stroke-opacity="0.7"/>
+  <text x="300" y="215" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">BOLT</text>
+
+  <!-- Core Servers Zone -->
+  <rect x="372" y="100" width="268" height="304" rx="16" fill="rgba(34,211,238,0.06)" stroke="#22d3ee" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="506" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#22d3ee">Core Servers</text>
+  <text x="506" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8">Clúster sincronizado (Consenso Raft)</text>
+
+  <rect x="404" y="174" width="204" height="58" rx="12" fill="#141f38" stroke="#22d3ee" stroke-width="1.8"/>
+  <text x="506" y="200" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Core 1 · Leader</text>
+  <text x="506" y="219" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#22d3ee">Read / Write</text>
+
+  <rect x="404" y="248" width="204" height="58" rx="12" fill="#141f38" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="506" y="274" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Core 2 · Follower</text>
+  <text x="506" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">Read / Sync</text>
+
+  <rect x="404" y="322" width="204" height="58" rx="12" fill="#141f38" stroke="#22d3ee" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="506" y="348" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Core 3 · Follower</text>
+  <text x="506" y="367" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">Read / Sync</text>
+
+  <!-- Read Replicas Zone -->
+  <rect x="668" y="100" width="254" height="304" rx="16" fill="rgba(16,185,129,0.06)" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="795" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#34d399">Read Replicas</text>
+  <text x="795" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#94a3b8">Consultas, analítica y reporting</text>
+
+  <rect x="700" y="174" width="190" height="58" rx="12" fill="#141f38" stroke="#10b981" stroke-width="1.8"/>
+  <text x="795" y="200" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Read Replica 1</text>
+  <text x="795" y="219" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399">Read Only · Scale-out</text>
+
+  <rect x="700" y="248" width="190" height="58" rx="12" fill="#141f38" stroke="#10b981" stroke-width="1.8"/>
+  <text x="795" y="274" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Read Replica 2</text>
+  <text x="795" y="293" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399">Reporting &amp; BI</text>
+
+  <rect x="700" y="322" width="190" height="58" rx="12" fill="#141f38" stroke="#10b981" stroke-width="1.8"/>
+  <text x="795" y="348" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Read Replica N</text>
+  <text x="795" y="367" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399">Alta concurrencia</text>
+
+  <!-- Connection arrows -->
+  <!-- Write arrow -->
+  <path d="M 238 202 L 396 202" fill="none" stroke="#22d3ee" stroke-width="2.6" marker-end="url(#arrWrite)"/>
+  <text x="316" y="190" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#22d3ee">WRITE</text>
+
+  <!-- Read arrow -->
+  <path d="M 238 230 L 310 230 Q 326 230 326 246 L 326 416 Q 326 426 340 426 L 795 426 Q 805 426 805 416 L 805 388" fill="none" stroke="#10b981" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrRead)"/>
+  <text x="560" y="421" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#34d399">READ QUERIES</text>
+
+  <!-- Async replication Core -> Replicas -->
+  <line x1="608" y1="203" x2="692" y2="203" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrRead)"/>
+  <line x1="608" y1="277" x2="692" y2="277" stroke="#10b981" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrRead)"/>
+</svg>

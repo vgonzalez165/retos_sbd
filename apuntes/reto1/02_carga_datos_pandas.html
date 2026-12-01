@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apunte 02: Carga de datos con Pandas — Reto 1 · Urgencias Hospitalarias | IES San Andrés</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-theme="reto1">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../index.html">Inicio</a></li>
+          <li><a href="../../reto1.html" class="active">Reto 1</a></li>
+          <li><a href="../../reto2.html">Reto 2</a></li>
+          <li><a href="../../reto3.html">Reto 3</a></li>
+          <li><a href="../../reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.2rem 0 2.8rem;">
+    <div class="hero-bg" style="background-image: url('../../assets/img/hero-reto1.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Apunte 02 · Reto 1 · Urgencias Hospitalarias
+      </div>
+      <h1>Carga de datos con Pandas</h1>
+      <div class="hero-actions" style="margin-top: 1.25rem;">
+        <a href="../../reto1.html#apuntes" class="btn btn-primary">← Volver al Reto 1</a>
+        <a href="02_carga_datos_pandas.zip" download class="btn btn-ghost-dark">⬇ Material práctico (.zip)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container challenge-layout">
+    <aside class="toc-sidebar" aria-label="Índice del apunte">
+      <div class="toc-title">Índice de contenidos</div>
+      <ul class="toc-list" id="apunte-toc">
+        <li><a href="#top">Inicio del documento</a></li>
+      </ul>
+    </aside>
+
+    <main id="top">
+      <article class="content-block md-body" id="md-render">
+        <p>Cargando apunte...</p>
+      </article>
+
+      <nav class="challenge-pager" aria-label="Navegación entre apuntes">
+        <a href="01_introduccion_pandas.html" class="pager-link"><span class="pager-label">← Apunte anterior</span><span class="pager-title">01. Introducción a Python Pandas</span></a>
+        <a href="03_limpieza_datos.html" class="pager-link next"><span class="pager-label">Siguiente apunte →</span><span class="pager-title">03. Limpieza de datos con Pandas</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Apunte 02 · Carga de datos con Pandas</strong>
+          <span>IES San Andrés (Villabalter) · Reto 1 · Urgencias Hospitalarias</span>
+        </div>
+      </div>
+      <div class="footer-meta"><a href="../../reto1.html#apuntes" style="color: var(--accent);">Volver al Reto 1</a></div>
+    </div>
+  </footer>
+
+  <script id="md-source" type="application/json">"```\n------------- ESPECIALIZACIÓN EN INTELIGENCIA ARTIFICIAL Y BIG DATA -------------\n---------------------------------------------------------------------------------\n\nMódulo:                     SISTEMAS DE BIG DATA\nProfesor:                   Víctor J. González\nUnidad de Trabajo:          UT02. PERSISTENCIA DOCUMENTAL, CACHÉ Y PROCESAMIENTO ETL\nReto:                       1. Sistema de triaje y trazabilidad de urgencias hospitalarias\nApartado:                   2. Carga de datos con Pandas\nResultados de aprendizaje:  `RA1`, `RA3`\n```\n\n\n# 1.- Carga de datos con Python Pandas\n\n## 2.1.- Archivos delimitados (CSV/TSV)\n\nAunque comúnmente llamados CSV (_Comma Separated Values_), son archivos de texto delimitados. Poseen tres componentes críticos:\n- **Delimitador:** coma (`,`), punto y coma (`;`, habitual en Europa donde la coma es separador decimal), tabulador (`\\t`, seguro frente a colisiones), barra vertical/pipe (`|`), secuencias multicarácter (`::`, `~!~`), espacios variables (logs) o caracteres ASCII no imprimibles de control (`\\x01` en Apache Hive).\n- **Codificación (_Encoding_):** `UTF-8` (estándar global compatible con caracteres internacionales y emojis) o `Latin-1` / `ISO-8859-1` / `cp1252` (habitual en entornos legacy y Excel tradicional).\n- **Encabezado (_Header_):** presencia o ausencia de la fila descriptiva con los nombres de columnas.\n\n\n```python\nimport io\nimport pandas as pd\n\n# Simulación de un archivo CSV con inconsistencias\ncsv_data = \"\"\"id;nombre;departamento;salario;fecha_alta\n1001;Ana García;Marketing;45000;2021-03-15\n1002;Carlos Ruiz;Ventas;38500;2022-07-01\n1003;Elena Vázquez;IT;52000;2020-11-20\n1004;Jorge Méndez;RRHH;ERROR;2023-01-10\n1005;Lucía Torres;Finanzas;47000;2019-05-25\n1006;Fila Invalida;Extra;Campo;Inesperado;SobranColumnas\n1007;Marta Gil;Ventas;SIN_DATO;2024-02-01\n\"\"\"\n\ndf_csv = pd.read_csv(\n    io.StringIO(csv_data),  # Nombre del fichero (aquí usamos io.StringIO para simularlo)\n    sep=';',                # Indicamos el separador del fichero\n    header=0,               # Número de fila que contiene las columnas\n    index_col='id',         # Qué columna será el índice\n    na_values=['ERROR', 'SIN_DATO', '?', '-'],  # Estos valores los convertirá a NaN/None\n    on_bad_lines='warn',    # Si hay una línea con errores avisa, pero sigue leyendo\n                            # La línea con id 1006 (line 7) mostará un aviso\n    engine='python',        # Motor de lectura, siempre pondremos este\n    parse_dates=['fecha_alta'] # Activa la conversión de fechas en esta columna\n)\n\nprint(\"DataFrame leído:\")\nprint(df_csv)\nprint(\"\\nTipos inferidos:\") # Ya veremos como asignar el tipo correcto a cada columna\nprint(df_csv.dtypes)\n```\n\n    DataFrame leído:\n                 nombre departamento  salario fecha_alta\n    id                                                  \n    1001     Ana García    Marketing  45000.0 2021-03-15\n    1002    Carlos Ruiz       Ventas  38500.0 2022-07-01\n    1003  Elena Vázquez           IT  52000.0 2020-11-20\n    1004   Jorge Méndez         RRHH      NaN 2023-01-10\n    1005   Lucía Torres     Finanzas  47000.0 2019-05-25\n    1007      Marta Gil       Ventas      NaN 2024-02-01\n    \n    Tipos inferidos:\n    nombre                  object\n    departamento            object\n    salario                float64\n    fecha_alta      datetime64[ns]\n    dtype: object\n\n\n    /tmp/ipykernel_738/3601166916.py:15: ParserWarning: Skipping line 7: Expected 5 fields in line 7, saw 6\n    \n      df_csv = pd.read_csv(\n\n\n## 2.2 Hojas de Cálculo (Excel)\n\nA diferencia del texto plano, un fichero `.xlsx` es un contenedor comprimido (ZIP) compuesto por archivos XML, estilos, metadatos y varias hojas, lo que demanda librerías auxiliares como `openpyxl` (para `.xlsx`) o `xlrd` (para formatos antiguos `.xls`).\n\n\n```python\nimport pandas as pd\n\n# Ejemplo 1: Carga de una hoja concreta saltando filas decorativas (títulos/logos)\ndf_excel = pd.read_excel(\n    'nomina_rrhh.xlsx', # Nombre del fichero\n    sheet_name='Plantilla_Activa', # Nombre de la hoja\n    engine='openpyxl',  # Motor de lectura\n    header=2,           # Encabezados reales ubicados en la fila 3\n    usecols='A:E',      # Limitar lectura a columnas de interés\n    skipfooter=2,       # Omitir filas de totales al pie\n    dtype={'ID_Empleado': str}\n)\n\n# Ejemplo 2: Carga de todas las hojas en un diccionario de DataFrames (ojo que devuelve un diccionario)\ndict_hojas = pd.read_excel('datos_anuales.xlsx', sheet_name=None)\nprint(\"Hojas disponibles:\", list(dict_hojas.keys()))\n```\n\n## 2.3 Formato JSON y JSON Lines\n\nJSON es el estándar dominante en APIs web y bases de datos documentales. Su estructura jerárquica y anidada requiere técnicas de aplanado (_flattening_) para representarse de forma tabular.\n- `pd.json_normalize()`: Aplana diccionarios anidados utilizando notación de puntos para las columnas compuestas.\n- `record_path` y `meta`: Permiten desplegar listas internas como filas individuales, conservando atributos del nodo padre.\n- **JSON Lines (`.jsonl`):** Un objeto JSON completo por línea. Muy eficiente para logs y streaming. Requiere `lines=True`.\n\n\n```python\nimport json\nimport pandas as pd\n\n# Estructura jerárquica con listas anidadas\nraw_json = [\n    {\n        \"ciclo\": \"DAM\",\n        \"curso\": \"Primero\",\n        \"estudiantes\": [\n            {\"nombre\": \"Juan\", \"nota\": 8},\n            {\"nombre\": \"Lucía\", \"nota\": 9}\n        ]\n    },\n    {\n        \"ciclo\": \"ASIR\",\n        \"curso\": \"Segundo\",\n        \"estudiantes\": [\n            {\"nombre\": \"Pedro\", \"nota\": 5}\n        ]\n    }\n]\n\n# Normalización: cada elemento de 'estudiantes' es una fila; 'ciclo' y 'curso' se replican\ndf_alumnos = pd.json_normalize(\n    raw_json,\n    record_path=['estudiantes'],  # Lista que quieres desglosar en filas, cada elemento una fila\n    meta=['ciclo', 'curso']       # Estos datos se repetirán en todas las filas\n)\nprint(\"Datos normalizados:\")\nprint(df_alumnos)\n```\n\n    Datos normalizados:\n      nombre  nota ciclo    curso\n    0   Juan     8   DAM  Primero\n    1  Lucía     9   DAM  Primero\n    2  Pedro     5  ASIR  Segundo\n\n\n## 2.4 Formato XML\n\nFormato jerárquico basado en etiquetas que requiere de la librería `lxml`. Se procesa mediante `pd.read_xml()`, navegando la estructura con expresiones **XPath**:\n\n- **Rutas absolutas (`/raiz/nodo`):** recorrido estricto desde la raíz.\n- **Rutas relativas (`//nodo`):** localiza el elemento en cualquier profundidad del árbol.\n- **Predicados (`//nodo[@attr=\"valor\"]`):** filtra nodos bajo condiciones de atributos específicas.\n\n\n```python\nimport pandas as pd\nimport io\n\nxml_content = \"\"\"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<tienda>\n    <seccion nombre=\"electronica\">\n        <producto id=\"A001\">\n            <nombre>Portátil<\/nombre>\n            <precio>850.00<\/precio>\n        <\/producto>\n        <producto id=\"A002\">\n            <nombre>Ratón<\/nombre>\n            <precio>25.00<\/precio>\n        <\/producto>\n    <\/seccion>\n    <seccion nombre=\"hogar\">\n        <producto id=\"B001\">\n            <nombre>Lámpara<\/nombre>\n            <precio>40.00<\/precio>\n        <\/producto>\n    <\/seccion>\n<\/tienda>\n\"\"\"\n\n# Extracción únicamente de los productos pertenecientes a 'electronica'\ndf_xml = pd.read_xml(\n    io.StringIO(xml_content),\n    xpath='//seccion[@nombre=\"electronica\"]/producto'\n)\nprint(df_xml)\n```\n\n         id    nombre  precio\n    0  A001  Portátil   850.0\n    1  A002     Ratón    25.0\n\n\n## 2.5 Ingesta desde APIs REST\n\nUna API REST utiliza HTTP para interactuar con recursos identificados mediante URLs.\n- **Métodos principales:** `GET` (lectura), `POST` (creación), `PUT` (actualización), `DELETE` (eliminación).\n- **Códigos de estado:** `200` (OK), `400` (Bad Request), `401` (Unauthorized), `404` (Not Found), `500` (Internal Server Error).\n- **Mecanismos de autenticación:**\n    - **API Key:** Token enviado en la _Query String_ de la URL (`params={...}`) o en cabeceras.\n    - **Bearer Token:** Token criptográfico (habitual en flujos OAuth / JWT) sin estado enviado en la cabecera `Authorization: Bearer <token>`.\n    - **Basic Auth:** Envío codificado de usuario y contraseña.\n\n\n```python\nimport pandas as pd\nimport requests\n\n# 1. Hacemos la petición a la API de Star Wars\nurl = \"https://swapi.dev/api/planets\"  # URL del endpoint que leemos\nresponse = requests.get(url)\n\n# 2. Convertimos la respuesta a formato JSON (diccionario de Python)\ndata = response.json()\n\n# 3. Aplanamos la estructura usando json_normalize\n# SWAPI devuelve los datos dentro de una lista llamada 'results'\ndf_planets = pd.json_normalize(data, record_path=[\"results\"])\n\n# 4. Seleccionamos y mostramos algunas columnas relevantes\ncolumnas_interes = [\"name\", \"diameter\", \"climate\", \"terrain\"]\nprint(df_planets[columnas_interes].head())\n```\n\n           name diameter              climate                             terrain\n    0  Tatooine    10465                 arid                              desert\n    1  Alderaan    12500            temperate               grasslands, mountains\n    2  Yavin IV    10200  temperate, tropical                 jungle, rainforests\n    3      Hoth     7200               frozen  tundra, ice caves, mountain ranges\n    4   Dagobah     8900                murky                      swamp, jungles\n\n\n\n```python\nimport requests\nimport pandas as pd\nfrom requests.auth import HTTPBasicAuth\n\n# 1. Petición con Query String (API Key)\nurl_api = \"https://api.openweathermap.org/data/2.5/weather\"\nparametros = {\n    \"lat\": 42.60,\n    \"lon\": -5.57,\n    \"appid\": \"TU_API_KEY\",\n    \"units\": \"metric\"\n}\n# resp = requests.get(url_api, params=parametros)\n\n# 2. Petición con Bearer Token en cabeceras HTTP\nheaders = {\n    \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsIn...\",\n    \"Accept\": \"application/json\"\n}\n# resp_auth = requests.get(\"https://api.themoviedb.org/3/movie/popular\", headers=headers)\n\n# 3. Autenticación Básica (Legacy / Jira)\n# resp_basic = requests.get(\"https://servidor.empresa.com/api\", auth=HTTPBasicAuth('usuario', 'password'))\n\n# Procesamiento del cuerpo JSON a DataFrame\ndatos_simulados = {\n    \"page\": 1,\n    \"results\": [\n        {\"id\": 101, \"titulo\": \"Película A\", \"valoracion\": 8.4},\n        {\"id\": 102, \"titulo\": \"Película B\", \"valoracion\": 7.1}\n    ]\n}\ndf_api = pd.DataFrame(datos_simulados[\"results\"])\nprint(df_api)\n```\n```\n\n### 2.6 Extracción Web (Web Scraping y `read_html`)\n\n- **Técnica:** Obtención programática de información contenida en sitios web.\n- **Retos habituales:** Carga de contenido dinámico mediante JavaScript, volatilidad del DOM, bloqueos de IP, resolución de CAPTCHAs y necesidad de respetar `robots.txt` y cabeceras `User-Agent`.\n- **Tablas directas:** `pd.read_html()` localiza y procesa etiquetas `<table>` convirtiéndolas en DataFrames de forma automática utilizando como motor `lxml` o `BeautifulSoup`.\n\n\n```python\n# Pendiente de hacer\n```\n\n## 2.6 Almacenamiento de objetos compatible con S3 (AWS Academy y SeaweedFS)\n\nEn arquitecturas Big Data y *Data Lakes*, el almacenamiento masivo desacoplado del cómputo no utiliza sistemas de ficheros tradicionales (POSIX), sino **almacenes de objetos**. La API de **Amazon S3** se ha convertido en el estándar *de facto* de la industria, adoptado tanto por proveedores cloud como por soluciones locales de código abierto. \n\nAlgunos conceptos clave que tenemos que conocer cuando trabajamos con S3:\n\n- **Bucket y Clave (Key):** un bucket es un contenedor raíz plano y una clave (`datos/raw/salarios.csv`) es el identificador único del objeto. Las carpetas no existen físicamente en S3; son prefijos simulados por la barra (`/`).\n- **Librería `s3fs`:** Pandas delega las conexiones con protocolo `s3://` en la librería `s3fs`. Debe estar instalada en el entorno (`pip install s3fs`).\n- **AWS S3 (AWS Academy):** En entornos educativos como AWS Academy Learner Lab, las cuentas utilizan credenciales temporales generadas mediante AWS STS. Por ello, además de `key` y `secret`, es obligatorio suministrar el parámetro `token` (`aws_session_token`), el cual caduca periódicamente.\n\n\n- **SeaweedFS (On-Premise / Laboratorio local):** Es un sistema de almacenamiento distribuido de alto rendimiento que incluye una capa de compatibilidad S3 (`weed s3`). Para conectarse a él es imprescindible redirigir las peticiones mediante `endpoint_url` y habilitar el direccionamiento por ruta (`addressing_style: 'path'`) para evitar que el cliente intente resolver subdominios DNS locales que no existen.\n\n\n```python\nimport pandas as pd\n\n# ==============================================================================\n# CONFIGURACIÓN DE CONEXIÓN VÍA storage_options\n# ==============================================================================\n\n# ESCENARIO A: AWS Academy Learner Lab (Cloud AWS)\n# En este caso necesitaremos obtener las credenciales desde la consola de AWS Academy. Recuerda que estas se encuentran en AWS Details\nstorage_options_aws = {\n    \"key\": \"ASIAXXXXXXXXXXXXXXXX\",               # aws_access_key_id\n    \"secret\": \"wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\", # aws_secret_access_key\n    \"token\": \"IQoJb3JpZ2luX2VjE...\",             # aws_session_token (Obligatorio en AWS Academy. Caduca cada vez que cambiamos de laboratorio)\n    \"client_kwargs\": {\n        \"region_name\": \"us-east-1\"               # Región por defecto en AWS Academy\n    }\n}\n\n# ESCENARIO B: Cluster local con SeaweedFS\n# El servicio S3 de SeaweedFS corre habitualmente en el puerto 8333\nstorage_options_seaweed = {\n    \"key\": \"alumno\",                              # Configurado en s3.json de SeaweedFS\n    \"secret\": \"paso\",\n    \"client_kwargs\": {\n        # IP o DNS del nodo SeaweedFS y puerto donde corre el servicio S3\n        \"endpoint_url\": \"http://10.201.59.248:8333\" \n    },\n    \"config_kwargs\": {\n        \"s3\": {\n            # Obligatorio en despliegues locales: fuerza peticiones http://ip:puerto/bucket/objeto\n            # en lugar de http://bucket.ip:puerto/objeto\n            \"addressing_style\": \"path\"\n        }\n    }\n}\n\n# ==============================================================================\n# LECTURA DEL FICHERO DESDE PANDAS\n# ==============================================================================\n\n# Seleccionamos las opciones deseadas (cambiar entre seaweedfs y aws según la práctica)\nopciones_activas = storage_options_seaweed\n\n# La URI mantiene el formato estándar s3://<bucket>/<clave>\ns3_uri = \"s3://empresa-datalake-landing/rrhh/salarios.csv\"\n\n# Lectura directa: Pandas descarga el stream en memoria y procesa los delimitadores\ndf_s3 = pd.read_csv(\n    s3_uri,\n    storage_options=opciones_activas,            # Inyecta credenciales y endpoints a s3fs\n    sep=';',                                     # Mantenemos las opciones de limpieza vistas en 1.1\n    header=0,\n    index_col='id',\n    na_values=['ERROR', 'SIN_DATO', '?', '-'],\n    on_bad_lines='warn',\n    engine='python',\n    parse_dates=['fecha_alta']\n)\n\nprint(\"DataFrame leído correctamente desde almacenamiento compatible con S3:\")\nprint(df_s3)\nprint(\"\\nTipos inferidos:\")\nprint(df_s3.dtypes)\n```\n"</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      const raw = JSON.parse(document.getElementById('md-source').textContent);
+      const container = document.getElementById('md-render');
+      if (typeof marked !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: false });
+        container.innerHTML = marked.parse(raw);
+      } else {
+        container.innerHTML = '<pre>' + raw.replace(/</g, '&lt;') + '</pre>';
+      }
+
+      // Wrap tables for horizontal scroll
+      container.querySelectorAll('table').forEach((tbl) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // Highlight code blocks and attach copy buttons
+      container.querySelectorAll('pre code').forEach((block) => {
+        if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+      });
+      container.querySelectorAll('pre').forEach((pre) => {
+        if (pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = '¡Copiado!';
+            setTimeout(() => (btn.textContent = 'Copiar'), 1800);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+
+      // Build dynamic TOC from h2 headings
+      const toc = document.getElementById('apunte-toc');
+      const headings = container.querySelectorAll('h2');
+      if (headings.length) {
+        toc.innerHTML = '';
+        headings.forEach((h, idx) => {
+          const id = 'sec-' + (idx + 1);
+          h.id = id;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+      }
+
+      // Lightbox on rendered images
+      const imgs = container.querySelectorAll('img');
+      if (imgs.length) {
+        const lb = document.createElement('div');
+        lb.className = 'lightbox';
+        const lbImg = document.createElement('img');
+        lb.appendChild(lbImg);
+        document.body.appendChild(lb);
+        imgs.forEach((img) => {
+          img.addEventListener('click', () => {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

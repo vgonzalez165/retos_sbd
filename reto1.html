@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 1: Urgencias Hospitalarias — Sistemas de Big Data | IES San Andrés</title>
+  <meta name="description" content="Enunciado completo del Reto 1: Sistema de triaje y trazabilidad de urgencias hospitalarias. Pandas, MongoDB, Redis y Docker.">
+  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="reto1">
+
+  <!-- Navegación -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reto1.html" class="active">Reto 1</a></li>
+          <li><a href="reto2.html">Reto 2</a></li>
+          <li><a href="reto3.html">Reto 3</a></li>
+          <li><a href="reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Reto 1 -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('assets/img/hero-reto1.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Reto 01 · UT02: Persistencia documental, caché y procesamiento ETL
+      </div>
+      <h1>Sistema de Triaje y Trazabilidad de Urgencias Hospitalarias</h1>
+      <p class="hero-lead">
+        Modernización integral del servicio de urgencias combinando migración batch histórica hacia <strong>MongoDB</strong> y un motor de colas en tiempo real en <strong>Redis</strong> basado en la escala Manchester y el algoritmo <em>Earliest Deadline First</em>.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
+        <div class="meta-pill">Duración: <strong>7 semanas (14 h presenciales)</strong></div>
+        <div class="meta-pill">Profesor: <strong>Víctor J. González</strong></div>
+        <div class="meta-pill">RA1: <strong>c, d, f</strong></div>
+        <div class="meta-pill">RA3: <strong>a, b, d</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#apuntes" class="btn btn-primary">Ver apuntes y notebooks (6)</a>
+        <a href="#arquitectura" class="btn btn-ghost-dark">Ver arquitectura</a>
+        <a href="#evaluacion" class="btn btn-ghost-dark">Rúbrica y evaluación</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal con TOC lateral -->
+  <div class="container challenge-layout">
+
+    <!-- Sidebar TOC -->
+    <aside class="toc-sidebar" aria-label="Índice del reto">
+      <div class="toc-title">Índice del Reto 1</div>
+      <ul class="toc-list">
+        <li><a href="#contexto">1. Contexto del reto</a></li>
+        <li><a href="#arquitectura">2. Arquitectura global</a></li>
+        <li><a href="#especificaciones">3. Especificaciones técnicas</a></li>
+        <li><a href="#planificacion">4. Planificación (7 semanas)</a></li>
+        <li><a href="#repositorio">5. Estructura del repositorio</a></li>
+        <li><a href="#roles">6. Roles Scrum y metodología</a></li>
+        <li><a href="#evaluacion">7. Evaluación y rúbrica</a></li>
+        <li><a href="#apuntes">8. Apuntes y notebooks</a></li>
+      </ul>
+    </aside>
+
+    <!-- Artículo principal -->
+    <main>
+
+      <!-- 1. Contexto -->
+      <section class="content-block" id="contexto">
+        <h2><span class="sec-num">1</span> Contexto del reto</h2>
+        <p>
+          La gerencia de un hospital ha puesto en marcha el proyecto de modernización de su servicio de urgencias. Hasta ahora, el hospital operaba con dos sistemas aislados y heredados:
+        </p>
+        <ol>
+          <li><strong>Sistema de gestión de pacientes (admisiones):</strong> un volcado relacional plano en CSV con incidencias administrativas, formatos de fecha caóticos y altas clínicas.</li>
+          <li><strong>Sistema departamental de triaje:</strong> ficheros JSON semiestructurados donde el equipo médico cumplimenta durante el proceso de triaje la valoración clínica y constantes vitales con esquemas polimórficos variables.</li>
+        </ol>
+        <p>
+          Para acabar con los problemas de escalabilidad y los tiempos ciegos en la sala de espera, el hospital ha decidido dar dos pasos estratégicos:
+        </p>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h4>Fase Batch (Histórico)</h4>
+            <p>Saneamiento, cruce y migración de todos los episodios históricos cerrados hacia una base de datos documental centralizada (<strong>MongoDB</strong>).</p>
+          </div>
+          <div class="mini-card">
+            <h4>Fase Near Real-Time (Tiempo Real)</h4>
+            <p>Absorción en tiempo real desde una <strong>API REST corporativa</strong> hacia un motor de colas en memoria (<strong>Redis</strong>) para gestionar la prioridad de entrada a boxes. Al alta, el episodio se consolida en MongoDB y se borra de Redis.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <div class="callout-title">Escala de Triaje Manchester (Referencia clínica)</div>
+          <p>El tiempo máximo de espera de cada paciente depende de su nivel de gravedad clínica asignado en triaje:</p>
+        </div>
+        <div class="manchester-strip" aria-label="Niveles de la escala Manchester">
+          <div class="manchester-pill m-red">Nivel 1 · Rojo<span>Inmediato (0 min)</span></div>
+          <div class="manchester-pill m-orange">Nivel 2 · Naranja<span>Muy urgente (10 min)</span></div>
+          <div class="manchester-pill m-yellow">Nivel 3 · Amarillo<span>Urgente (60 min)</span></div>
+          <div class="manchester-pill m-green">Nivel 4 · Verde<span>Normal (120 min)</span></div>
+          <div class="manchester-pill m-blue">Nivel 5 · Azul<span>No urgente (240 min)</span></div>
+        </div>
+      </section>
+
+      <!-- 2. Arquitectura -->
+      <section class="content-block" id="arquitectura">
+        <h2><span class="sec-num">2</span> Arquitectura Global de la Solución</h2>
+        <p>
+          La arquitectura combina un flujo <strong>Batch</strong> (ingesta histórica con Pandas y carga en MongoDB) con un flujo operativo <strong>Near Real-Time</strong> (sondeo a la API REST cada 5 segundos, priorización en Redis y consolidación al alta en MongoDB).
+        </p>
+
+        <div class="mermaid-wrap">
+          <div class="mermaid">
+flowchart TD
+    classDef inputStyle fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b;
+    classDef processStyle fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c;
+    classDef dbStyle fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20;
+    classDef apiStyle fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100;
+    classDef memoryStyle fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c;
+
+    subgraph BATCH ["1. PROCESO BATCH (Migración Histórica)"]
+        direction TB
+        CSV["admisiones_historico.csv&lt;br&gt;(Tabular / Tiempos / Altas)"]:::inputStyle
+        JSON_HIST["partes_clinicos.json&lt;br&gt;(Semiestructurado / Triaje)"]:::inputStyle
+        ETL["etl_historico.py&lt;br&gt;Pandas ETL: Cruce por id_episodio y saneamiento"]:::processStyle
+        ANON["anonymizer.py&lt;br&gt;(Opcional - RGPD: Hash SIP + Salt, Rangos etarios)"]:::processStyle
+        CSV --> ETL
+        JSON_HIST --> ETL
+        ETL --> ANON
+    end
+
+    subgraph PERSISTENCIA ["REPOSITORIO CENTRAL Y ANALÍTICA"]
+        MONGO[("MongoDB&lt;br&gt;Colección: episodios_urgencias")]:::dbStyle
+        QUERIES["analytics_mongo.py&lt;br&gt;Pipelines de Agregación"]:::processStyle
+        MONGO --> QUERIES
+    end
+
+    subgraph REALTIME ["2. PROCESO NEAR REAL-TIME (Gestión Operativa)"]
+        direction TB
+        API["API REST Hospital (FastAPI)&lt;br&gt;GET /api/v1/urgencias/novedades"]:::apiStyle
+        WORKER["urgencias_worker.py&lt;br&gt;(Agente Ingestor)"]:::processStyle
+        subgraph REDIS_CLUSTER ["Redis (En Memoria)"]
+            ZSET["Sorted Set: urgencias:cola_espera&lt;br&gt;Score: Earliest Deadline First"]:::memoryStyle
+            HASHES["Hashes: box:1 ... box:5&lt;br&gt;Estado de boxes"]:::memoryStyle
+        end
+        API -- "Polling (5s)" --> WORKER
+        WORKER -- "Nuevos ingresos" --> ZSET
+        ZSET -- "ZPOPMIN (Mayor prioridad)" --> HASHES
+    end
+
+    ANON -- "Carga inicial histórica" --> MONGO
+    HASHES -- "Al recibir alta: Liberar Box, consolidar y borrar de Redis" --> MONGO
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img src="assets/img/reto1/arquitectura.svg" alt="Diagrama visual de arquitectura del sistema de urgencias hospitalarias">
+          <figcaption class="figure-caption">Esquema de referencia de la arquitectura del sistema (haz clic para ampliar).</figcaption>
+        </figure>
+      </section>
+
+      <!-- 3. Especificaciones técnicas -->
+      <section class="content-block" id="especificaciones">
+        <h2><span class="sec-num">3</span> Especificaciones técnicas del proyecto</h2>
+
+        <h3>A. Infraestructura contenerizada (<code>docker-compose.yml</code>)</h3>
+        <ul>
+          <li><strong>MongoDB (v6.x o superior):</strong> con volumen persistente montado en disco local y puerto expuesto (<code>27017</code>).</li>
+          <li><strong>Redis (v7.x o superior):</strong> desplegado en el mismo puente de red de Docker y puerto expuesto (<code>6379</code>).</li>
+          <li>Contenedor que ejecute el código Python con toda la lógica del sistema.</li>
+          <li>El entorno debe levantarse de forma totalmente reproducible mediante el comando estándar: <code>docker compose up -d</code>.</li>
+        </ul>
+
+        <h3>B. Migración del histórico (ETL con Pandas ➜ MongoDB)</h3>
+        <p>
+          El primer proceso consiste en la lectura de los ficheros CSV y JSON del histórico, disponibles en el servidor <code>10.201.59.248:8088</code>:
+        </p>
+        <ul>
+          <li><strong>Limpieza de datos:</strong> tratamiento de nulos, unificación de fechas heterogéneas, depuración de anomalías fisiológicas (frecuencias cardíacas imposibles o negativas), normalización de textos y eliminación de duplicados.</li>
+          <li><strong>Anonimización (Opcional · RGPD):</strong>
+            <ul>
+              <li>Ofuscación irreversible del SIP sustituyendo <code>sip_paciente</code> por un hash truncado con salting criptográfico (<code>HMAC-SHA256</code>).</li>
+              <li>Supresión de identificadores directos eliminando <code>nombre</code> o sustituyéndolo por un identificador anonimizado (<code>PACIENTE-ANON-XXXX</code>).</li>
+              <li>Agrupación por rangos etarios quinquenales o decenales (ej. <code>[60-69]</code>) para reducir el riesgo de reidentificación.</li>
+            </ul>
+          </li>
+          <li><strong>Carga y analítica en MongoDB:</strong> almacenar los documentos en la colección <code>episodios_urgencias</code> y programar dos pipelines de agregación:
+            <ol>
+              <li>Tiempo medio de estancia (en minutos) por cada categoría patológica de triaje.</li>
+              <li>Distribución porcentual de destinos al alta (domicilio vs. ingreso en planta) según grupos de edad.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>C. Consumo de la API REST y motor de tiempo real (Redis)</h3>
+        <p>
+          Gestionar en tiempo real la llegada de nuevos pacientes a urgencias y asignarles un box priorizando según su urgencia clínica:
+        </p>
+        <ul>
+          <li><strong>Endpoint de la API:</strong> <code>GET http://10.201.59.248:28000/api/v1/urgencias/novedades</code> (polling cada <strong>5 segundos</strong>).</li>
+          <li><strong>Cola de prioridad:</strong> <em>Sorted Set</em> <code>urgencias:cola_espera</code> con <em>score</em> calculado mediante <em>Earliest Deadline First</em> (<code>ZPOPMIN</code> recupera al paciente más prioritario).</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="assets/img/reto1/formula_triaje.svg" alt="Fórmula del score de triaje Earliest Deadline First">
+          <figcaption class="figure-caption">Fórmula de cálculo del score de prioridad en la cola Redis (Earliest Deadline First).</figcaption>
+        </figure>
+
+        <p>Ejemplo de respuesta JSON devuelta por el endpoint:</p>
+        <pre><code>{
+  "timestamp_consulta": 1727192400.0,
+  "total_nuevos": 1,
+  "total_altas": 1,
+  "nuevos_ingresos": [
+    {
+      "id_episodio": "EP-2026-50001",
+      "datos_admision": {
+        "sip_paciente": "SIP-849201",
+        "nombre": "Ana García",
+        "edad": 62,
+        "motivo_consulta": "Dolor torácico opresivo",
+        "timestamp_llegada": 1727192395.0,
+        "fecha_hora_texto": "2026-09-24 17:39:55"
+      },
+      "datos_triaje": {
+        "nivel_manchester": 2,
+        "color": "naranja",
+        "categoria_patologia": "Cardiovascular",
+        "tiempo_max_espera_min": 10,
+        "constantes": { "temperatura_c": 36.8, "frecuencia_cardiaca": 98, "tension_arterial": "140/90" },
+        "antecedentes": ["hipertension", "diabetes"],
+        "alergias": ["penicilina"],
+        "modulo_cardiologia": { "ecg_realizado": true, "troponinas_ng_ml": 0.42 }
+      }
+    }
+  ],
+  "pacientes_alta": [
+    {
+      "id_episodio": "EP-2026-49980",
+      "timestamp_alta": 1727192400.0,
+      "fecha_hora_alta": "2026-09-24 17:40:00",
+      "destino_alta": "domicilio"
+    }
+  ]
+}</code></pre>
+
+        <div class="callout">
+          <div class="callout-title">Ciclo operativo de los 5 Boxes en Redis</div>
+          <p>
+            1) Simular 5 boxes mediante <em>Hashes</em> (<code>box:1</code> ... <code>box:5</code>).
+            2) Cada paciente nuevo se guarda temporalmente en Redis y entra en <code>urgencias:cola_espera</code> con su score.
+            3) Ante un alta médica: liberar su box, asignar al paciente con menor score mediante <code>ZPOPMIN</code>, consolidar el episodio cerrado en <code>episodios_urgencias</code> (MongoDB) y borrar sus claves temporales de Redis.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Planificación -->
+      <section class="content-block" id="planificacion">
+        <h2><span class="sec-num">4</span> Planificación y cronograma (7 Semanas)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Etapa</th>
+                <th>Fecha</th>
+                <th>Tareas e hitos semanales</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>0</strong></td>
+                <td>Presentación</td>
+                <td><code>01-10-2026</code></td>
+                <td>Repositorio creado, tablero Kanban configurado y calendario de roles definido.</td>
+              </tr>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Sprint 1</td>
+                <td><code>08-10-2026</code></td>
+                <td>Despliegue de infraestructura (<code>docker-compose.yml</code> único con MongoDB + Redis) y verificación de conectividad desde Python.</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Sprint 1</td>
+                <td><code>15-10-2026</code></td>
+                <td>Pipeline ETL en Pandas: limpieza de datos, tratamiento de nulos, valores atípicos y cruce por <code>id_episodio</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Sprint 2</td>
+                <td><code>22-10-2026</code></td>
+                <td>Carga del histórico en MongoDB con <code>pymongo</code> e implementación de las 2 consultas de agregación analítica.</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Sprint 2</td>
+                <td><code>29-10-2026</code></td>
+                <td>Motor en memoria con Redis: algoritmo <em>Earliest Deadline First</em> y funciones de asignación de boxes.</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Sprint 3</td>
+                <td><code>05-11-2026</code></td>
+                <td>Conexión con la API REST: bucle de sondeo cada 5 segundos y procesamiento de ingresos y altas.</td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td>Sprint 3</td>
+                <td><code>12-11-2026</code></td>
+                <td>Integración completa (API ➜ Redis ➜ Box ➜ MongoDB), pruebas de estrés y módulo opcional de anonimización RGPD.</td>
+              </tr>
+              <tr>
+                <td><strong>7</strong></td>
+                <td>Evaluación</td>
+                <td><code>19-11-2026</code></td>
+                <td>Demo en vivo por equipos (inyección de emergencias) y prueba práctica individual.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. Repositorio -->
+      <section class="content-block" id="repositorio">
+        <h2><span class="sec-num">5</span> Estructura del repositorio y entregables</h2>
+        <p>Cada equipo entregará un único repositorio Git con la siguiente organización:</p>
+        <pre><code>├── docker/
+│   └── docker-compose.yml        # Orquestación de MongoDB y Redis
+├── src/
+│   ├── config.py                 # Variables de entorno y cadenas de conexión
+│   ├── etl_historico.py          # Script de migración batch inicial a Mongo
+│   ├── triage_redis.py           # Funciones de lógica de colas y boxes en Redis
+│   ├── urgencias_worker.py       # Agente de polling continuo contra la API
+│   ├── analytics_mongo.py        # Pipelines de agregación analítica
+│   └── anonymizer.py             # (Opcional) Funciones de anonimización/RGPD
+├── data/
+│   ├── admisiones_historico.csv  # Fuentes de datos iniciales
+│   └── partes_clinicos.json
+├── requirements.txt              # Dependencias fijadas (pandas, pymongo, redis, requests)
+└── README.md                     # Guía clara de despliegue y ejecución paso a paso</code></pre>
+      </section>
+
+      <!-- 6. Roles Scrum -->
+      <section class="content-block" id="roles">
+        <h2><span class="sec-num">6</span> Rotación de roles Scrum</h2>
+        <p>
+          Todos los integrantes rotarán en los roles de Scrum en <strong>bloques de 2 semanas</strong>, reservando la Semana 7 para consolidación, demo y evaluación. En grupos de 3 habrá <em>Product Owner</em>, <em>Scrum Master</em> y <em>Developer principal</em>; en grupos de 4 se añade el rol de <strong>QA / DevOps Lead</strong>.
+        </p>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h4>Product Owner (el qué y para qué)</h4>
+            <p>Desglosa requisitos en <em>User Stories</em> con criterios de aceptación, prioriza el Backlog, valida la <em>Definition of Done</em> (DoD) y actúa como interlocutor de negocio con el profesor.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Scrum Master (el cómo y el ritmo)</h4>
+            <p>Modera la sincronización semanal (5 min), vigila el flujo del tablero Kanban, elimina bloqueos técnicos u organizativos y dinamiza la retrospectiva al cierre de cada sprint.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Evaluación -->
+      <section class="content-block" id="evaluacion">
+        <h2><span class="sec-num">7</span> Evaluación y Rúbrica (DoD)</h2>
+        <p>
+          La calificación final combina el desempeño individual (<strong>70%</strong>) y el producto grupal (<strong>30%</strong>). La nota mínima de corte en el examen técnico individual para promediar es de <strong>4,0 sobre 10</strong>.
+        </p>
+
+        <div class="eval-bars">
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Examen técnico individual</span><span>45%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 45%;"></div></div>
+            <small>70% dominio del código propio · 30% comprensión global del sistema.</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Producto final y demo (Grupal)</span><span>30%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 30%;"></div></div>
+            <small>Infraestructura Docker (10%), Batch ETL (10%) y Streaming Redis (10%).</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Memoria de roles y evidencias</span><span>15%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 15%;"></div></div>
+            <small>PDF máx. 2 páginas: User Stories (PO), Kanban/bloqueos (SM) y 3 PRs.</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Coevaluación entre pares</span><span>10%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 10%;"></div></div>
+            <small>Compromiso, aportación técnica, comunicación y facilitación (1 a 4).</small>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterio Evaluado</th>
+                <th>Excelente (9 - 10)</th>
+                <th>Aceptable (5 - 8)</th>
+                <th>No Apto (0 - 4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Persistencia Políglota y Docker</strong><br><code>RA1.f, RA3.a, RA3.d</code></td>
+                <td>Contenedores estables; MongoDB y Redis usados según su fortaleza técnica. Datos migrados sin redundancias ni bloqueos.</td>
+                <td>Los servicios levantan pero hay errores de consistencia en el volcado o dependencias sueltas.</td>
+                <td>El despliegue falla en limpio o no se justifica el uso diferencial de Mongo y Redis.</td>
+              </tr>
+              <tr>
+                <td><strong>Integración y ETL</strong><br><code>RA1.c, RA1.d, RA3.b</code></td>
+                <td>Pipeline en Pandas robusto ante errores de formato. Merge limpio por <code>id_episodio</code>. Agregaciones analíticas correctas.</td>
+                <td>Carga los datos pero falla ante anomalías nuevas o agregación inexacta.</td>
+                <td>Faltan campos críticos, no resuelve duplicados o el cruce de fuentes es erróneo.</td>
+              </tr>
+              <tr>
+                <td><strong>Tiempo Real y Algoritmia</strong><br><code>RA1.c, RA3.a</code></td>
+                <td>Polling fluido sin saturar la red. <em>Earliest Deadline First</em> preciso. Asignación y vaciado automático de boxes al alta.</td>
+                <td>Polling operativo pero cálculo de prioridad o liberación de boxes imprecisos.</td>
+                <td>La cola no prioriza según Manchester o el worker se bloquea ante fallos.</td>
+              </tr>
+              <tr>
+                <td><strong>Seguridad y RGPD [Opcional]</strong><br><code>RA3.d</code></td>
+                <td>Anonimización justificada (hashing con salt y agrupación etaria) en memoria técnica.</td>
+                <td>Hashing simple sin salt o eliminación básica de nombres.</td>
+                <td>No implementado (no penaliza si el resto es excelente, pero no opta al tramo superior).</td>
+              </tr>
+              <tr>
+                <td><strong>Prueba Práctica Individual</strong><br><code>45% nota ind.</code></td>
+                <td>Modificación en vivo del código o nueva consulta en Mongo/Redis sin asistencia externa.</td>
+                <td>Resuelve la mayor parte de la prueba con errores sintácticos menores.</td>
+                <td>Incapaz de manipular o explicar el código presentado por el equipo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. Contenidos y Apuntes asociados -->
+      <section class="content-block" id="apuntes">
+        <h2><span class="sec-num">8</span> Contenidos y apuntes asociados</h2>
+        <p>Material teórico, notebooks de Jupyter y archivos prácticos de apoyo para desarrollar el Reto 1:</p>
+        <div class="apuntes-list">
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">01</span>
+              <div>
+                <span class="apunte-title">Introducción a Python Pandas</span>
+                <span class="apunte-sub">Series, DataFrames, selección, filtrado y operaciones básicas</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <div class="apunte-extras">
+                <a href="apuntes/reto1/01_introduccion_pandas.ipynb" download class="btn btn-outline btn-sm">⬇ .ipynb</a>
+              </div>
+              <a href="apuntes/reto1/01_introduccion_pandas.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">02</span>
+              <div>
+                <span class="apunte-title">Carga de datos con Pandas</span>
+                <span class="apunte-sub">Lectura de ficheros CSV, JSON y fuentes heterogéneas</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <div class="apunte-extras">
+                <a href="apuntes/reto1/02_carga_datos_pandas.zip" download class="btn btn-outline btn-sm">⬇ .zip</a>
+              </div>
+              <a href="apuntes/reto1/02_carga_datos_pandas.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">03</span>
+              <div>
+                <span class="apunte-title">Limpieza de datos con Pandas</span>
+                <span class="apunte-sub">Nulos, duplicados, fechas heterogéneas y valores atípicos</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <div class="apunte-extras">
+                <a href="apuntes/reto1/03_limpieza_datos.ipynb" download class="btn btn-outline btn-sm">⬇ .ipynb</a>
+              </div>
+              <a href="apuntes/reto1/03_limpieza_datos.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">04</span>
+              <div>
+                <span class="apunte-title">Anonimización de datos</span>
+                <span class="apunte-sub">RGPD, hashing con salt (HMAC-SHA256) y generalización etaria</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <a href="apuntes/reto1/04_anonimizacion.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">05</span>
+              <div>
+                <span class="apunte-title">Bases de datos documentales (MongoDB)</span>
+                <span class="apunte-sub">Modelado documental, pymongo y pipelines de agregación</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <a href="apuntes/reto1/05_mongodb.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">06</span>
+              <div>
+                <span class="apunte-title">Bases de datos clave-valor (Redis)</span>
+                <span class="apunte-sub">Sorted Sets, Hashes, colas de prioridad y operación en memoria</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <a href="apuntes/reto1/06_redis.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paginador -->
+      <nav class="challenge-pager" aria-label="Navegación entre retos">
+        <a href="index.html" class="pager-link">
+          <span class="pager-label">← Volver</span>
+          <span class="pager-title">Página de inicio del módulo</span>
+        </a>
+        <a href="reto2.html" class="pager-link next">
+          <span class="pager-label">Siguiente reto →</span>
+          <span class="pager-title">Reto 2: ChainTrace (Blockchain)</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Reto 1 · Urgencias Hospitalarias</strong>
+          <span>IES San Andrés (Villabalter) · Sistemas de Big Data (5074)</span>
+        </div>
+      </div>
+      <div class="footer-meta">Profesor: <strong>Víctor J. González</strong> · <a href="index.html" style="color:#38bdf8;">Volver al inicio</a></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+</body>
+</html>

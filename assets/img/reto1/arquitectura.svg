@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f9fb"/>
+      <stop offset="100%" stop-color="#e6f3f7"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b3549"/>
+      <stop offset="100%" stop-color="#06212e"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#06212e" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="340" rx="18" fill="url(#bg1)"/>
+  <!-- Subtle clinical grid -->
+  <g stroke="#0891b2" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 60 H960 M0 120 H960 M0 180 H960 M0 240 H960 M0 300 H960"/>
+    <path d="M120 0 V340 M240 0 V340 M360 0 V340 M480 0 V340 M600 0 V340 M720 0 V340 M840 0 V340"/>
+  </g>
+
+  <!-- Title pill -->
+  <text x="36" y="42" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="700" fill="#0891b2" letter-spacing="1.2">ARQUITECTURA DE PERSISTENCIA POLÍGLOTA · RETO 1</text>
+
+  <!-- Box 1: Fuentes Crudas -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="112" width="235" height="118" rx="14" fill="#ffffff" stroke="#b6dde7" stroke-width="1.5"/>
+    <rect x="36" y="112" width="235" height="8" rx="4" fill="#06b6d4"/>
+  </g>
+  <text x="58" y="152" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="800" fill="#06212e">Fuentes Crudas</text>
+  <text x="58" y="176" font-family="JetBrains Mono, monospace" font-size="12" fill="#0e7490">• admisiones_historico.csv</text>
+  <text x="58" y="196" font-family="JetBrains Mono, monospace" font-size="12" fill="#0e7490">• partes_clinicos.json</text>
+  <text x="58" y="216" font-family="Inter, sans-serif" font-size="11.5" fill="#64748b">Datos heterogéneos y polimórficos</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="271" y1="171" x2="328" y2="171" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+
+  <!-- Box 2: Script ETL Pandas -->
+  <g filter="url(#shadow)">
+    <rect x="338" y="112" width="230" height="118" rx="14" fill="url(#tealGrad)"/>
+  </g>
+  <text x="360" y="150" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="17" font-weight="800" fill="#ffffff">Script ETL (Pandas)</text>
+  <text x="360" y="174" font-family="Inter, sans-serif" font-size="13" fill="#e0f7fa">Limpieza, normalizado y cruce</text>
+  <rect x="360" y="188" width="186" height="26" rx="7" fill="rgba(255,255,255,0.16)"/>
+  <text x="453" y="205" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#ffffff">etl_historico.py + RGPD</text>
+
+  <!-- Split arrows 2 -> MongoDB & Redis -->
+  <path d="M 568 171 L 608 171 Q 624 171 624 155 L 624 114 Q 624 98 640 98 L 678 98" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrowTeal)"/>
+  <path d="M 568 171 L 608 171 Q 624 171 624 187 L 624 232 Q 624 248 640 248 L 678 248" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Labels on split paths -->
+  <rect x="582" y="66" width="96" height="22" rx="11" fill="#ffffff" stroke="#b6dde7"/>
+  <text x="630" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#0e7490">Histórico</text>
+
+  <rect x="570" y="256" width="116" height="22" rx="11" fill="#ffffff" stroke="#fecaca"/>
+  <text x="628" y="271" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">Tiempo Real</text>
+
+  <!-- Box 3: MongoDB -->
+  <g filter="url(#shadow)">
+    <rect x="688" y="46" width="236" height="106" rx="14" fill="url(#navyGrad)"/>
+  </g>
+  <circle cx="894" cy="76" r="14" fill="#10b981" fill-opacity="0.22"/>
+  <text x="894" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#34d399">DB</text>
+  <text x="710" y="82" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#ffffff">MongoDB</text>
+  <text x="710" y="105" font-family="Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Episodios cerrados y anamnesis</text>
+  <text x="710" y="130" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#38bdf8">episodios_urgencias · :27017</text>
+
+  <!-- Box 4: Redis -->
+  <g filter="url(#shadow)">
+    <rect x="688" y="194" width="236" height="106" rx="14" fill="url(#redGrad)"/>
+  </g>
+  <circle cx="894" cy="224" r="14" fill="#ffffff" fill-opacity="0.2"/>
+  <text x="894" y="228" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#ffffff">RAM</text>
+  <text x="710" y="230" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#ffffff">Redis</text>
+  <text x="710" y="253" font-family="Inter, sans-serif" font-size="12.5" fill="#fee2e2">Sorted Set triaje y Hashes boxes</text>
+  <text x="710" y="278" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#ffffff">urgencias:cola_espera · :6379</text>
+</svg>

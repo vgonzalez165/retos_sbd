@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 2: ChainTrace (Blockchain Forensics) — Sistemas de Big Data | IES San Andrés</title>
+  <meta name="description" content="Enunciado completo del Reto 2: ChainTrace. Rastreo de fondos y topología de grafos en Blockchain con Neo4j, Cypher y NetworkX.">
+  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="reto2">
+
+  <!-- Navegación -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reto1.html">Reto 1</a></li>
+          <li><a href="reto2.html" class="active">Reto 2</a></li>
+          <li><a href="reto3.html">Reto 3</a></li>
+          <li><a href="reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Reto 2 -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('assets/img/hero-reto2.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Reto 02 · UT03: Grafos, algoritmia y redes complejas
+      </div>
+      <h1>ChainTrace: Rastreo de Fondos y Topología de Grafos en Blockchain</h1>
+      <p class="hero-lead">
+        Unidad de inteligencia forense <strong>ChainSentinel</strong>: despliega un grafo de transacciones en <strong>Neo4j v5</strong>, caza patrones de blanqueo en <strong>Cypher</strong> y aplica la regla de comprobación de nodos puente con <strong>NetworkX</strong> y <strong>Pandas</strong>.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
+        <div class="meta-pill">Duración: <strong>5 semanas (10 h presenciales)</strong></div>
+        <div class="meta-pill">Profesor: <strong>Víctor J. González</strong></div>
+        <div class="meta-pill">RA1: <strong>a, b, e</strong></div>
+        <div class="meta-pill">RA3: <strong>e</strong></div>
+        <div class="meta-pill">RA4: <strong>a, e</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#apuntes" class="btn btn-primary">Ver apuntes y presentaciones</a>
+        <a href="#modulos" class="btn btn-ghost-dark">Explorar módulos técnicos</a>
+        <a href="#planificacion" class="btn btn-ghost-dark">Planificación (5 semanas)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal con TOC lateral -->
+  <div class="container challenge-layout">
+
+    <!-- Sidebar TOC -->
+    <aside class="toc-sidebar" aria-label="Índice del reto">
+      <div class="toc-title">Índice · ChainTrace</div>
+      <ul class="toc-list">
+        <li><a href="#contexto">1. Contexto forense</a></li>
+        <li><a href="#responsables">2. Responsables por módulo</a></li>
+        <li><a href="#repositorio">3. Estructura del repositorio</a></li>
+        <li><a href="#modulo1">4. Módulo 1: Ingesta Neo4j</a></li>
+        <li><a href="#modulo2">5. Módulo 2: Consultas Cypher</a></li>
+        <li><a href="#modulo3">6. Módulo 3: NetworkX y nodos puente</a></li>
+        <li><a href="#modulo4">7. Módulo 4: QA y Peeling</a></li>
+        <li><a href="#planificacion">8. Planificación (5 semanas)</a></li>
+        <li><a href="#evaluacion">9. Evaluación</a></li>
+        <li><a href="#apuntes">10. Apuntes y presentaciones</a></li>
+      </ul>
+    </aside>
+
+    <!-- Artículo principal -->
+    <main>
+
+      <!-- 1. Contexto -->
+      <section class="content-block" id="contexto">
+        <h2><span class="sec-num">1</span> Contexto del reto</h2>
+        <p>
+          El protocolo descentralizado <em>NovaSwap</em> ha sufrido un drenaje de fondos. Los atacantes están dispersando el botín a través de una red de carteras puente (<em>mulas</em>), mezcladores (<em>mixers</em>) y transacciones circulares antes de retirar el dinero en casas de cambio sin verificación de identidad (<strong>Exchanges No-KYC</strong>).
+        </p>
+        <p>
+          Vuestro equipo actúa como la unidad de inteligencia forense <strong>ChainSentinel</strong> y recibirá dos archivos de entrada:
+        </p>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h4><code>nodos_carteras.csv</code></h4>
+            <p>Actores de la red: <code>wallet_id</code>, <code>tipo</code> (Wallet / Exchange), <code>kyc</code> (True / False), <code>pais_registro</code> y <code>riesgo_previo</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h4><code>bloques_transacciones.json</code></h4>
+            <p>Transacciones dirigidas agrupadas por bloques: <code>tx_hash</code>, <code>origen</code>, <code>destino</code>, <code>monto_btc</code>, <code>fee_btc</code> y <code>timestamp</code>.</p>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <div class="callout-title">Regla de validación obligatoria</div>
+          <p>
+            Primero validad todo sobre <code>data_test/</code> (conjunto pequeño que incluye <code>solucion_test.json</code>). Una vez coincidan vuestros resultados, limpiad Neo4j y ejecutad sobre <code>data_forense/</code> para redactar <code>docs/acta_acusacion_forense.md</code> y preparar la defensa en vivo.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Responsables técnicos -->
+      <section class="content-block" id="responsables">
+        <h2><span class="sec-num">2</span> Responsables técnicos por módulo</h2>
+        <p>
+          En este segundo reto se abandona Scrum (sin rotación de roles), manteniendo los <strong>tableros Kanban</strong>. Cada integrante asume la <strong>coordinación técnica</strong> de un módulo de código (reparto de subtareas, gestión de sus tarjetas Kanban, dominio en la defensa grupal y examen individual):
+        </p>
+        <div class="mini-grid" id="modulos">
+          <div class="mini-card">
+            <h4>Módulo 1 · <code>m1_ingesta_neo4j.py</code></h4>
+            <p>Infraestructura Docker, constraints, índices e ingesta por lotes (<code>UNWIND</code>) en Neo4j v5.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Módulo 2 · <code>m2_consultas_cypher.py</code></h4>
+            <p>Consultas forenses en Cypher: ciclos (<em>wash trading</em>), <em>smurfing</em> y rutas más cortas a exchanges No-KYC.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Módulo 3 · <code>m3_analitica_networkx.py</code></h4>
+            <p>Reconstrucción de <code>nx.DiGraph()</code>, PageRank, Betweenness, ratios de flujo en Pandas y regla de comprobación de nodos puente.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Módulo 4 (Solo grupos de 4) · <code>m4_qa_peeling_chains.py</code></h4>
+            <p>Auditoría post-ingesta, detección de <em>peeling chains</em> y simulación de caída de nodos (<em>takedown</em>).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Estructura del repositorio -->
+      <section class="content-block" id="repositorio">
+        <h2><span class="sec-num">3</span> Estructura del repositorio Git</h2>
+        <pre><code>chaintrace-grupoX/
+├── docker-compose.yml
+├── requirements.txt
+├── data/
+│   ├── nodos_carteras.csv
+│   └── bloques_transacciones.json
+├── src/
+│   ├── m1_ingesta_neo4j.py       # Responsable: Alumno 1
+│   ├── m2_consultas_cypher.py    # Responsable: Alumno 2
+│   ├── m3_analitica_networkx.py  # Responsable: Alumno 3
+│   └── m4_qa_peeling_chains.py   # Responsable: Alumno 4 (Solo grupo de 4)
+└── docs/
+    └── acta_acusacion_forense.md</code></pre>
+      </section>
+
+      <!-- 4. Módulo 1 -->
+      <section class="content-block" id="modulo1">
+        <h2><span class="sec-num">4</span> Módulo 1: Ingesta por lotes en Neo4j</h2>
+        <p>Archivo: <code>src/m1_ingesta_neo4j.py</code>. Levanta el modelo de grafo de propiedades en Neo4j v5 garantizando unicidad, rendimiento y carga eficiente por lotes.</p>
+        <ul>
+          <li><strong>Subtarea 1.1 – Preparación, constraints e índices:</strong> función de limpieza de base de datos, restricciones de unicidad sobre <code>id</code> para <code>:Wallet</code> y <code>:Exchange</code>, e índice sobre <code>timestamp</code> en <code>[:TRANSFIERE]</code>.</li>
+          <li><strong>Tarea 1.2 – Lectura, limpieza y carga de nodos (<code>UNWIND</code>):</strong> leer <code>nodos_carteras.csv</code> con Pandas, normalizar <code>kyc</code> (booleano), <code>riesgo_previo</code> (numérico, vacíos a <code>0.0</code>) y países vacíos. Cargar por lotes (~500 registros) usando <code>UNWIND</code> + <code>MERGE</code> diferenciando <code>:Wallet</code> y <code>:Exchange</code>.</li>
+          <li><strong>Tarea 1.3 – Aplanado de bloques e ingesta de <code>[:TRANSFIERE]</code>:</strong> aplanar los bloques de <code>bloques_transacciones.json</code> y enviar lotes de <strong>1.000 transacciones</strong> con <code>UNWIND</code>, guardando <code>tx_hash</code>, <code>monto_btc</code>, <code>fee_btc</code>, <code>timestamp</code> y <code>bloque_idx</code>.</li>
+        </ul>
+        <div class="callout">
+          <div class="callout-title">Sanity Check sobre <code>data_test/</code></div>
+          <p>Verificar en Neo4j Browser con <code>MATCH (n) RETURN labels(n), count(n)</code> y <code>MATCH ()-[r:TRANSFIERE]-&gt;() RETURN count(r), round(sum(r.monto_btc), 2)</code> que los totales cuadran exactamente con <code>solucion_test.json</code>.</p>
+        </div>
+      </section>
+
+      <!-- 5. Módulo 2 -->
+      <section class="content-block" id="modulo2">
+        <h2><span class="sec-num">5</span> Módulo 2: Consultas forenses en Cypher</h2>
+        <p>Archivo: <code>src/m2_consultas_cypher.py</code>. Detección de patrones de blanqueo de criptoactivos directamente sobre el grafo en Neo4j.</p>
+
+        <h3>Tarea 2.1 – Detección de ciclos de lavado (<em>Wash Trading</em>)</h3>
+        <p>
+          Consulta parametrizada que localiza caminos cerrados de <strong>3 a 6 saltos</strong> que empiecen y terminen en la misma cartera, filtrando rutas donde todas las transferencias superen un importe mínimo (ej. <code>1.0</code> BTC). Devuelve cartera origen, saltos, secuencia de nodos y volumen total movido.
+        </p>
+        <figure class="figure-card">
+          <img src="assets/img/reto2/wash_trading.svg" alt="Patrón de grafo Wash Trading: transacciones circulares entre carteras">
+          <figcaption class="figure-caption">Patrón de Wash Trading: anillo cerrado de transferencias para ofuscar el rastro (clic para ampliar).</figcaption>
+        </figure>
+
+        <h3>Tarea 2.2 – Detección de <em>Smurfing</em> (<em>Fan-out / Fan-in</em>)</h3>
+        <p>
+          Identifica pares <code>(origen, destino)</code> distintos conectados a través de al menos <code>min_mulas</code> (por defecto <strong>5</strong>) carteras intermedias distintas (<code>origen -&gt; mula -&gt; destino</code>). Devuelve origen, destino, recuento y lista de mulas.
+        </p>
+        <figure class="figure-card">
+          <img src="assets/img/reto2/smurfing.svg" alt="Patrón de grafo Smurfing Fan-out y Fan-in a través de carteras mula">
+          <figcaption class="figure-caption">Patrón de Smurfing (Fan-out / Fan-in): dispersión y reconcentración de fondos (clic para ampliar).</figcaption>
+        </figure>
+
+        <h3>Tarea 2.3 – Rutas de fuga hacia Exchanges No-KYC (<code>shortestPath</code>)</h3>
+        <p>
+          Dada una lista de carteras sospechosas, calcula la ruta más corta (máximo <code>max_saltos</code> = 8) hasta cualquier casa de cambio con <code>kyc = false</code>, devolviendo origen, exchange destino, número de saltos y camino completo.
+        </p>
+        <figure class="figure-card">
+          <img src="assets/img/reto2/shortest_path_nokyc.svg" alt="Ejemplo de ruta más corta hacia Exchange No-KYC">
+          <figcaption class="figure-caption">Localización de rutas de salida hacia plataformas Exchange sin KYC (clic para ampliar).</figcaption>
+        </figure>
+
+        <div class="callout">
+          <div class="callout-title">Validación sobre <code>data_test/</code></div>
+          <p>Debéis localizar el ciclo de 4 saltos (<code>W_CICLO_A -&gt; W_CICLO_B -&gt; W_CICLO_C -&gt; W_CICLO_D -&gt; W_CICLO_A</code>), el smurfing de <code>W_SMURF_SRC</code> a <code>W_SMURF_DST</code> con 6 mulas (<code>W_MULA_01</code> a <code>W_MULA_06</code>) y la ruta hacia <code>EX_NOKYC_1</code>.</p>
+        </div>
+      </section>
+
+      <!-- 6. Módulo 3 -->
+      <section class="content-block" id="modulo3">
+        <h2><span class="sec-num">6</span> Módulo 3: NetworkX y regla de comprobación de nodos puente</h2>
+        <p>Archivo: <code>src/m3_analitica_networkx.py</code>. Análisis global en memoria con <strong>NetworkX</strong> y <strong>Pandas</strong> para detectar carteras puente o <em>mixers</em> de paso rápido.</p>
+        <ul>
+          <li><strong>Tarea 3.1 – Grafo dirigido y centralidades:</strong> construir <code>nx.DiGraph()</code> ponderado por suma de <code>monto_btc</code> (<code>weight</code>) y calcular <strong>PageRank</strong> (<code>nx.pagerank</code>) y <strong>Betweenness Centrality</strong> (<code>nx.betweenness_centrality</code>).</li>
+          <li><strong>Tarea 3.2 – Métricas de flujo y retención en Pandas:</strong> calcular por cartera <code>btc_recibido</code>, <code>btc_enviado</code>, <code>ratio_flujo</code> (<code>btc_enviado / btc_recibido</code>) y <code>retencion_media_min</code> (tiempo medio en minutos entre entradas y salidas posteriores).</li>
+          <li><strong>Tarea 3.3 – Regla de comprobación de nodos puente y exportación:</strong> unir atributos y métricas, calcular el <strong>percentil 90</strong> de <code>betweenness</code> y filtrar las carteras de tipo <code>Wallet</code> que cumplan simultáneamente:
+            <ol>
+              <li><code>betweenness &gt; percentil 90</code> de <code>betweenness</code>.</li>
+              <li><code>0.95 &lt;= ratio_flujo &lt;= 1.05</code>.</li>
+              <li><code>retencion_media_min &lt; 30</code> minutos.</li>
+            </ol>
+            Exportar a <code>docs/nodos_puente_detectados.csv</code> y cruzar coincidencias con las carteras sospechosas del Módulo 2.
+          </li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="assets/img/reto2/networkx_h1_takedown.svg" alt="Análisis de centralidad NetworkX, regla de comprobación de nodos puente y simulación de Takedown">
+          <figcaption class="figure-caption">Análisis topológico en NetworkX: regla de comprobación de nodos puente e impacto de takedown (clic para ampliar).</figcaption>
+        </figure>
+      </section>
+
+      <!-- 7. Módulo 4 -->
+      <section class="content-block" id="modulo4">
+        <h2><span class="sec-num">7</span> Módulo 4 (Solo Grupos de 4): QA, Peeling Chains y Takedown</h2>
+        <p>Archivo: <code>src/m4_qa_peeling_chains.py</code>. Control de integridad, blanqueo progresivo y simulación de intervención policial.</p>
+        <ul>
+          <li><strong>Tarea 4.1 – Auditoría automática post-ingesta:</strong> comparar archivos originales en Pandas contra Neo4j (número de nodos, relaciones, suma total de <code>monto_btc</code> y detección de transacciones huérfanas).</li>
+          <li><strong>Tarea 4.2 – Detección de <em>Peeling Chains</em>:</strong> cadenas de al menos 4 saltos entre <code>:Wallet</code> donde en cada paso avance al menos el <strong>80%</strong> del importe recibido (<code>&gt;= 0.80</code>) y, si hay desvío a un <code>:Exchange</code>, no supere el <strong>15%</strong>.</li>
+          <li><strong>Tarea 4.3 – Simulación de <em>Takedown</em>:</strong> eliminar los 5 nodos con mayor <code>betweenness</code> del grafo NetworkX (<code>G.remove_nodes_from(...)</code>) y calcular qué porcentaje de rutas <code>(Wallet -&gt; Exchange No-KYC)</code> quedan interrumpidas.</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="assets/img/reto2/peeling_chain.svg" alt="Patrón Peeling Chain: desvío progresivo de fondos hacia exchanges">
+          <figcaption class="figure-caption">Patrón Peeling Chain: avance mayoritario (&gt;= 80%) con pelado progresivo hacia Exchanges (&lt;= 15%) (clic para ampliar).</figcaption>
+        </figure>
+      </section>
+
+      <!-- 8. Planificación -->
+      <section class="content-block" id="planificacion">
+        <h2><span class="sec-num">8</span> Planificación en 5 Semanas</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Semana</th>
+                <th>Etapa</th>
+                <th>Foco en clase (120 min)</th>
+                <th>Objetivo al cierre</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>Presentación</td>
+                <td>Repositorio, Kanban, Docker y desarrollo del <strong>Módulo 1</strong> (y <strong>4.1</strong>).</td>
+                <td>Grafo cargado en Neo4j y validado con <em>Sanity Check 1</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Neo4j</td>
+                <td>Desarrollar <strong>Tareas 2.1 y 2.2</strong> en Cypher y probar en Neo4j Browser.</td>
+                <td>Ciclos y <em>smurfing</em> funcionando desde Python.</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Neo4j</td>
+                <td>Completar <strong>Tarea 2.3</strong> (y <strong>4.2</strong> en grupos de 4) e integrar <code>m2_consultas_cypher.py</code>.</td>
+                <td>Módulo 2 cerrado y documentado.</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>NetworkX</td>
+                <td>Construir <code>nx.DiGraph()</code>, centralidades y métricas Pandas (<strong>3.1, 3.2 y 4.3</strong>).</td>
+                <td>DataFrame completo de nodos con métricas de flujo y centralidad.</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td>Cierre</td>
+                <td>Aplicar <strong>regla de comprobación de nodos puente (3.3)</strong>, redactar acta forense, <strong>defensa + examen individual</strong>.</td>
+                <td>Entrega final, defensa en vivo y prueba individual.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. Evaluación -->
+      <section class="content-block" id="evaluacion">
+        <h2><span class="sec-num">9</span> Evaluación (RA1, RA3, RA4)</h2>
+        <div class="eval-bars">
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Examen técnico de código</span><span>45%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 45%;"></div></div>
+            <small>Corte mínimo <strong>4,0</strong> · 70% sobre tu módulo asignado y 30% sobre el código de tus compañeros.</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Producto grupal y defensa en vivo</span><span>30%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 30%;"></div></div>
+            <small>Repositorio Git con Docker, scripts operativos, acta forense y defensa (5 min) con inyección.</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Memoria individual de evidencias</span><span>15%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 15%;"></div></div>
+            <small>Máx. 2 páginas PDF: contribución técnica, pruebas ejecutadas y aprendizajes del módulo.</small>
+          </div>
+          <div class="eval-bar-item">
+            <div class="eval-bar-head"><span>Coevaluación entre pares</span><span>10%</span></div>
+            <div class="eval-track"><div class="eval-fill" style="width: 10%;"></div></div>
+            <small>Rúbrica de 1 a 4 sobre compromiso, aportación técnica y comunicación.</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Contenidos y Apuntes asociados -->
+      <section class="content-block" id="apuntes">
+        <h2><span class="sec-num">10</span> Contenidos y apuntes asociados</h2>
+        <p>Apuntes teóricos, notebook de práctica con Neo4j y presentaciones de apoyo para el Reto 2:</p>
+        <div class="apuntes-list">
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">01</span>
+              <div>
+                <span class="apunte-title">Conceptos sobre grafos</span>
+                <span class="apunte-sub">Teoría de grafos, propiedades, caminos, ciclos y métricas de centralidad</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <div class="apunte-extras">
+                <a href="apuntes/reto2/01_grafos_gemini.pptx" download class="btn btn-outline btn-sm">⬇ PPTX (Gemini)</a>
+                <a href="apuntes/reto2/01_grafos_sonet.pptx" download class="btn btn-outline btn-sm">⬇ PPTX (Sonnet)</a>
+              </div>
+              <a href="apuntes/reto2/01_grafos.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">02</span>
+              <div>
+                <span class="apunte-title">Bases de datos orientadas a grafos: Neo4j</span>
+                <span class="apunte-sub">Despliegue, modelo de grafo de propiedades, Cypher y driver Python</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <div class="apunte-extras">
+                <a href="apuntes/reto2/02_neo4j.ipynb" download class="btn btn-outline btn-sm">⬇ .ipynb</a>
+                <a href="apuntes/reto2/02_neo4j.pptx" download class="btn btn-outline btn-sm">⬇ .pptx</a>
+              </div>
+              <a href="apuntes/reto2/02_neo4j.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
+            </div>
+          </div>
+          <div class="apunte-item">
+            <div class="apunte-info">
+              <span class="apunte-num">03</span>
+              <div>
+                <span class="apunte-title">Trabajo con grafos con NetworkX</span>
+                <span class="apunte-sub">Grafos dirigidos en Python, PageRank, Betweenness y análisis de redes</span>
+              </div>
+            </div>
+            <div class="apunte-actions">
+              <span class="badge badge-soon apunte-primary">Próximamente</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paginador -->
+      <nav class="challenge-pager" aria-label="Navegación entre retos">
+        <a href="reto1.html" class="pager-link">
+          <span class="pager-label">← Reto anterior</span>
+          <span class="pager-title">Reto 1: Urgencias Hospitalarias</span>
+        </a>
+        <a href="reto3.html" class="pager-link next">
+          <span class="pager-label">Siguiente reto →</span>
+          <span class="pager-title">Reto 3: Streaming Distribuido</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Reto 2 · ChainTrace</strong>
+          <span>IES San Andrés (Villabalter) · Sistemas de Big Data (5074)</span>
+        </div>
+      </div>
+      <div class="footer-meta">Profesor: <strong>Víctor J. González</strong> · <a href="index.html" style="color:#34d399;">Volver al inicio</a></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apunte 01: Introducción a Python Pandas — Reto 1 · Urgencias Hospitalarias | IES San Andrés</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-theme="reto1">
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="../../index.html">Inicio</a></li>
+          <li><a href="../../reto1.html" class="active">Reto 1</a></li>
+          <li><a href="../../reto2.html">Reto 2</a></li>
+          <li><a href="../../reto3.html">Reto 3</a></li>
+          <li><a href="../../reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.2rem 0 2.8rem;">
+    <div class="hero-bg" style="background-image: url('../../assets/img/hero-reto1.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Apunte 01 · Reto 1 · Urgencias Hospitalarias
+      </div>
+      <h1>Introducción a Python Pandas</h1>
+      <div class="hero-actions" style="margin-top: 1.25rem;">
+        <a href="../../reto1.html#apuntes" class="btn btn-primary">← Volver al Reto 1</a>
+        <a href="01_introduccion_pandas.ipynb" download class="btn btn-ghost-dark">⬇ Notebook (.ipynb)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container challenge-layout">
+    <aside class="toc-sidebar" aria-label="Índice del apunte">
+      <div class="toc-title">Índice de contenidos</div>
+      <ul class="toc-list" id="apunte-toc">
+        <li><a href="#top">Inicio del documento</a></li>
+      </ul>
+    </aside>
+
+    <main id="top">
+      <article class="content-block md-body" id="md-render">
+        <p>Cargando apunte...</p>
+      </article>
+
+      <nav class="challenge-pager" aria-label="Navegación entre apuntes">
+        <a href="../../reto1.html#apuntes" class="pager-link"><span class="pager-label">← Volver</span><span class="pager-title">Reto 1 · Urgencias Hospitalarias</span></a>
+        <a href="02_carga_datos_pandas.html" class="pager-link next"><span class="pager-label">Siguiente apunte →</span><span class="pager-title">02. Carga de datos con Pandas</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="../../assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Apunte 01 · Introducción a Python Pandas</strong>
+          <span>IES San Andrés (Villabalter) · Reto 1 · Urgencias Hospitalarias</span>
+        </div>
+      </div>
+      <div class="footer-meta"><a href="../../reto1.html#apuntes" style="color: var(--accent);">Volver al Reto 1</a></div>
+    </div>
+  </footer>
+
+  <script id="md-source" type="application/json">"```\n------------- ESPECIALIZACIÓN EN INTELIGENCIA ARTIFICIAL Y BIG DATA -------------\n---------------------------------------------------------------------------------\n\nMódulo:                     SISTEMAS DE BIG DATA\nProfesor:                   Víctor J. González\nUnidad de Trabajo:          UT02. PERSISTENCIA DOCUMENTAL, CACHÉ Y PROCESAMIENTO ETL\nReto:                       1. Sistema de triaje y trazabilidad de urgencias hospitalarias\nApartado:                   1. Introducción a Python Pandas\nResultados de aprendizaje:  `RA1`, `RA3`\n```\n\n# 1.- Introducción a Pandas\n\nPandas no es una simple biblioteca de manipulación de tablas; es una capa de abstracción construida sobre **NumPy** diseñada para el procesamiento vectorizado y el análisis exploratorio de datos. Para trabajar de forma eficiente en entornos de Inteligencia Artificial y Big Data, el primer paso es abandonar la programación procedimental basada en bucles (`for`, `while`) y adoptar el **paradigma vectorizado y declarativo**.\n\n## 1.1. El modelo mental: de la iteración a la vectorización\n\nEn Python estándar, transformar una lista implica recorrer elemento a elemento. En Pandas, las operaciones se ejecutan sobre matrices contiguas en memoria escritas en C. Esto quiere decir que, cuando yo quiero realizar una función sobre todos los elementos de una lista, en Python tradicional tengo que iterar sobre cada elemento de la lista y aplicar sobre dicho elemento la operación deseada. En cambio, en Pandas realizo la operación directamente sobre la lista (en realidad, la estructura de datos de Pandas que equivale a una lista es la serie) y ya se encarga Pandas internamente de aplicar la operación sobre cada elemento de una forma mucho más rápida y eficiente.\n\nEn el siguiente código puedes ver un ejemplo de cómo calcular los cuadrados de todos los números de una lista en Python y usando Pandas.\n\n\n```python\nimport pandas as pd   # Para usar la librería Pandas primero debemos importarla, por costumbre se renombra como pd\n\nN = 1_000_000   # Recuerda que en Python se puede usar el símbolo _ como separador de miles para aumentar la legibilidad\n\n# Creamos las dos estructuras que contienen los números del 1 al 1000000\ndatos_list = list(range(N))\nserie_pd = pd.Series(range(N))\n```\n\n\n```python\n# Cálculo de los cuadrados en Python\n%timeit [x**2 for x in datos_list]\n```\n\n    31.8 ms ± 513 µs per loop (mean ± std. dev. of 7 runs, 10 loops each)\n\n\n\n```python\n# Cálculo de los cuadrados en Pandas\n%timeit serie_pd ** 2\n```\n\n    982 µs ± 67.3 µs per loop (mean ± std. dev. of 7 runs, 1,000 loops each)\n\n\nEn los ejemplos anteriores he usado `%timeit`, un **comando mágico** de Jupyter. Los comandos mágicos permiten realizar operaciones fuera de Python en un cuaderno de Jupyter, por ejemplo, cargar un fichero en una celda o mostrar el directorio de trabajo actual. Si ejecutas `%magic` en una celda obtendrás la ayuda completa de todos estos comandos, mientras que `%quickref` mostrará una referencia rápida de todos estos comandos.\n\nEn concreto, el comando `%timeit` sirve para medir el tiempo que tarda en ejecutarse un código determinado. Para ello, lo ejecuta múltiples veces y nos devuelve la media de estas mediciones.\n\nComo podemos ver en la salida del comando anterior, el cálculo en Python tarda unos 32 milisegundos, mientras que la misma operación en Pandas se puede realizar en apenas 800 microsegundos, apenas un 2.5% del tiempo que llevó en Python\n\n## 1.2. Las dos estructuras de datos fundamentales de Pandas\n\nEn Pandas se trabaja con dos tipos de estructuras de datos:\n\n- **Series**: \n- **DataFrames**: una tabla compuesta por un diccionario ordenado de series que comparten un mismo índice de filas\n\n### Series\n\nUna serie es una columna unidimensional con tipado homogéneo y un índice explícito asociado a cada elemento\n\n\n```python\nedades = pd.Series([23, 45, 31, 19], index=['usr_1', 'usr_2', 'usr_3', 'usr_4'], name='edad')\n\nedades\n```\n\n\n\n\n    usr_1    23\n    usr_2    45\n    usr_3    31\n    usr_4    19\n    Name: edad, dtype: int64\n\n\n\nEn el ejemplo anterior hemos creado una serie con 4 elementos cuyos índices son `usr_1`, `usr_2`, ... Si no hubiéramos indicado estos índices explícitamente Pandas hubiera asignado números secuencialmente. Observa también que Pandas ha inferido el tipo de datos y le ha asignado `int64`.\n\n### DataFrames\n\nUn DataFrame es una tabla compuesta por un diccionario ordenado de series que comparte un mismo índice de filas.\n\n\n```python\ndatos = {\n    'edad': [23, 45, 31, 19],\n    'compras': [120.5, 340.0, 50.2, 890.1],\n    'segmento': ['A', 'B', 'B', 'A']\n}\n\ndf = pd.DataFrame(datos, index=['usr_1', 'usr_2', 'usr_3', 'usr_4'])\ndf\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n      <th>segmento<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_1<\/th>\n      <td>23<\/td>\n      <td>120.5<\/td>\n      <td>A<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_2<\/th>\n      <td>45<\/td>\n      <td>340.0<\/td>\n      <td>B<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>31<\/td>\n      <td>50.2<\/td>\n      <td>B<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_4<\/th>\n      <td>19<\/td>\n      <td>890.1<\/td>\n      <td>A<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\nAlgunas funciones y atributos básicos de los DataFrames son:\n\n- `df.shape`: muestra el número de filas y columnas del DataFrame\n- `df.dtypes`: tipos de datos por columna\n- `df.info()`: resumen de memoria y nulos\n- `df.describe()`: métricas estadísticas básicas\n\n\n```python\ndf.shape\n```\n\n\n\n\n    (4, 3)\n\n\n\n\n```python\ndf.dtypes\n```\n\n\n\n\n    edad          int64\n    compras     float64\n    segmento     object\n    dtype: object\n\n\n\n\n```python\ndf.info()\n```\n\n    <class 'pandas.core.frame.DataFrame'>\n    Index: 4 entries, usr_1 to usr_4\n    Data columns (total 3 columns):\n     #   Column    Non-Null Count  Dtype  \n    ---  ------    --------------  -----  \n     0   edad      4 non-null      int64  \n     1   compras   4 non-null      float64\n     2   segmento  4 non-null      object \n    dtypes: float64(1), int64(1), object(1)\n    memory usage: 128.0+ bytes\n\n\n\n```python\ndf.describe()\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>count<\/th>\n      <td>4.00000<\/td>\n      <td>4.000000<\/td>\n    <\/tr>\n    <tr>\n      <th>mean<\/th>\n      <td>29.50000<\/td>\n      <td>350.200000<\/td>\n    <\/tr>\n    <tr>\n      <th>std<\/th>\n      <td>11.47461<\/td>\n      <td>380.507617<\/td>\n    <\/tr>\n    <tr>\n      <th>min<\/th>\n      <td>19.00000<\/td>\n      <td>50.200000<\/td>\n    <\/tr>\n    <tr>\n      <th>25%<\/th>\n      <td>22.00000<\/td>\n      <td>102.925000<\/td>\n    <\/tr>\n    <tr>\n      <th>50%<\/th>\n      <td>27.00000<\/td>\n      <td>230.250000<\/td>\n    <\/tr>\n    <tr>\n      <th>75%<\/th>\n      <td>34.50000<\/td>\n      <td>477.525000<\/td>\n    <\/tr>\n    <tr>\n      <th>max<\/th>\n      <td>45.00000<\/td>\n      <td>890.100000<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n## 1.3. Acceso, selección y el problema de las copias\n\nEl acceso a datos en Pandas suele ser la primera fuente de errores silenciosos y degradación de rendimiento. Comprender los mecanismos internos de indexación y cómo interactúan con la memoria evita comportamientos no deterministas en producción.\n\n## 1.3.1. Indexación estándar (`[]`) frente a indexadores explícitos\n\nEn Python puro, los corchetes `[]` operan siempre sobre la misma dimensión. En un DataFrame, que es una estructura bidimensional, los corchetes pueden ser en ocasiones ambiguos o llevar a errores. Observa en los siguientes ejemplos cómo cambia el resultado según la forma de ponerlos.\n\n\n```python\ndf = pd.DataFrame({\n    'edad': [25, 42, 37, 19],\n    'compras': [120.0, 540.5, 210.2, 85.0],\n    'ciudad': ['León', 'Oviedo', 'León', 'Burgos']\n}, index=['usr_1', 'usr_2', 'usr_3', 'usr_4'])\n\n# ACCESO DIRECTO df[]: Comportamiento heterogéneo\ndf['edad']             # Selecciona una COLUMNA (devuelve una Series)\ndf[['edad', 'ciudad']] # Selecciona varias COLUMNAS (devuelve un DataFrame)\ndf[0:2]                # Corta FILAS por posición (slice, devuelve un subconjunto de las filas del DataFrame)\ndf[df['edad'] > 30]    # Filtra FILAS por máscara booleana (devuelve un subconjunto de las filas, que son las que cumplen la condición)\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n      <th>ciudad<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_2<\/th>\n      <td>42<\/td>\n      <td>540.5<\/td>\n      <td>Oviedo<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>37<\/td>\n      <td>210.2<\/td>\n      <td>León<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\nComo puedes ver, usar corchetes puede inducir a error, por lo que deberías reservarlos los corchetes simples `df[...]` **exclusivamente** para proyectar columnas por su nombre (`df['col']` o `df[['a', 'b']]`). Para cualquier selección bidimensional o indexada, utiliza siempre `.loc` o `.iloc`.\n\nTanto `.loc` como `.iloc` permiten acceder a los elementos de un DataFrame utilizando corchetes, la diferencia entre ambos radica en que `.loc` está basado en las etiquetas de los índices mientras que `.iloc`se basa en la posición. Esto, además, implica un sútil cambio en el comportamiento, ya que cuando usamos `.loc` se incluye el límite superior, pero si usamos `.iloc` el límite superior no se incluye.\n\nObserva el siguiente código:\n\n\n```python\ndf\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n      <th>ciudad<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_1<\/th>\n      <td>25<\/td>\n      <td>120.0<\/td>\n      <td>León<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_2<\/th>\n      <td>42<\/td>\n      <td>540.5<\/td>\n      <td>Oviedo<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>37<\/td>\n      <td>210.2<\/td>\n      <td>León<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_4<\/th>\n      <td>19<\/td>\n      <td>85.0<\/td>\n      <td>Burgos<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n\n```python\n# Filtramos las filas desde usr_1 a usr_3 y las columnas edad y compras\ndf.loc['usr_1':'usr_3', ['edad', 'compras']]\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_1<\/th>\n      <td>25<\/td>\n      <td>120.0<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_2<\/th>\n      <td>42<\/td>\n      <td>540.5<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>37<\/td>\n      <td>210.2<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n\n```python\n# Filtramos todas las filas (observa la sintaxis con :) y el rango de columnas 'compras' hasta 'ciudad', ambas incluidas\ndf.loc[:, 'compras':'ciudad']\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>compras<\/th>\n      <th>ciudad<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_1<\/th>\n      <td>120.0<\/td>\n      <td>León<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_2<\/th>\n      <td>540.5<\/td>\n      <td>Oviedo<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>210.2<\/td>\n      <td>León<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_4<\/th>\n      <td>85.0<\/td>\n      <td>Burgos<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n\n```python\n# Las dos primeras filas y las dos primeras columnas (observa que la tercera, con índice 2, es excluida)\ndf.iloc[0:2, 0:2]\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_1<\/th>\n      <td>25<\/td>\n      <td>120.0<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_2<\/th>\n      <td>42<\/td>\n      <td>540.5<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n\n```python\n# Usamos un rango negativo para indicar la última fila y todas las columnas\ndf.iloc[-1, :]\n```\n\n\n\n\n    edad           19\n    compras      85.0\n    ciudad     Burgos\n    Name: usr_4, dtype: object\n\n\n\n### 1.3.2. Acceso a escalares con `.at` y `.iat`\n\nCuando en un pipeline necesitas extraer o mutar **un único valor escalar**, `.loc` e `.iloc` introducen una sobrecarga innecesaria porque comprueban si el argumento es un slice, una lista o una máscara booleana. En esos casos es más útil utilizar `.at` (etiqueta) y `.iat` (posición), que es entre 5 y 10 veces más rápido para lecturas individuales.\n\n\n```python\n# Acceso al elemento que está en la fila 'usr_1' y columna 'edad'\ndf.at['usr_1', 'edad']\n```\n\n\n\n\n    25\n\n\n\n\n```python\n# Acceso al elemento en la primera fila y columna\ndf.iat[0, 0]\n```\n\n\n\n\n    25\n\n\n\n## 1.3.3. Filtrado booleano y máscaras lógicas\n\nEl filtrado en Pandas se basa en construir una serie de booleanos que actúa como **máscara** sobre el eje de las filas.\n\nObserva bien la sintaxis para construir la máscara, proyectamos una única columna del DataFrame y le aplicamos el operador de comparación sobre todo el DataFrame completo. Internamente, Pandas realizará esa comparación sobre cada uno de los elementos del DataFrame y generará otro DataFrame con los resultados de estas operaciones.\n\n\n```python\n# Creamos la máscara\nmascara = df['edad'] >= 30\nprint(mascara)\n\n# Aplicación con .loc\ndf_adultos = df.loc[mascara, ['ciudad', 'compras']]\ndf_adultos\n```\n\n    usr_1    False\n    usr_2     True\n    usr_3     True\n    usr_4    False\n    Name: edad, dtype: bool\n\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>ciudad<\/th>\n      <th>compras<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_2<\/th>\n      <td>Oviedo<\/td>\n      <td>540.5<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>León<\/td>\n      <td>210.2<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\n\n```python\ndf[mascara]\n```\n\n\n\n\n<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n<\/style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th><\/th>\n      <th>edad<\/th>\n      <th>compras<\/th>\n      <th>ciudad<\/th>\n    <\/tr>\n  <\/thead>\n  <tbody>\n    <tr>\n      <th>usr_2<\/th>\n      <td>42<\/td>\n      <td>540.5<\/td>\n      <td>Oviedo<\/td>\n    <\/tr>\n    <tr>\n      <th>usr_3<\/th>\n      <td>37<\/td>\n      <td>210.2<\/td>\n      <td>León<\/td>\n    <\/tr>\n  <\/tbody>\n<\/table>\n<\/div>\n\n\n\nAdemás de los operadores de comparación, podemos utilizar algunos métodos disponibles en Pandas para generar la máscara:\n\n- `df['ciudad'].isin(['León', 'Burgos'])`: comprueba pertenencia a un conjunto.\n- `df['compras'].between(100.0, 300.0)`: rango continuo inclusivo ($[a, b]$).\n- `df['ciudad'].isna() / notna()`: comprobación de valores nulos.\n\n### El problema de `SettingWithCopyWarning`\n\nUn problema muy habitual es cuando encadenamos índices de la siguiente forma: `df[df['edad'] > 30]['compras'] = 0.0`. Aunque intuitivamente puede parecer que la sentencia anterior es correcta, si intentamos ejecutarla nos lanzará el error `SettingWithCopyWarning`. La clave para entender esto está en entender qué hace Python con la memoria del ordenador detrás de cada corchete.\n\nCuando le pides a Pandas un subconjunto de filas o columnas de un DataFrame, pueden ocurrir dos cosas a nivel de memoria:\n- Una **vista**): Pandas te da una \"lupa\" que apunta directamente a las posiciones de memoria del DataFrame original. Si pintas a través de la lupa, modificas el original.\n- Una **copia**: Pandas reserva un bloque de memoria nuevo en la RAM y clona los datos. Si pintas sobre la copia, el original queda intacto.\n\nEl problema es que Pandas no siempre te avisa de antemano si un filtro generará una vista o una copia (depende de cómo estén distribuidos los tipos de datos en los bloques contiguos de NumPy), es algo que no controlamos.\n\nVeamos por qué ocurre esto. Supón que ejecutamos lo siguiente:\n\n```python\ndf[df['edad'] > 30]['compras'] = 0.0\n```\n\nEl intérprete Python lo descompondrá de la siguiente forma:\n\n```python\npaso_1 = df[df['edad'] > 30]  # No sabemos si el paso_1 es una vista o una copia\npaso_1['compras'] = 0.0       # Modificamos paso_1\n```\n\nAquí surge el conflicto:\n\n- Si `paso_1` resultó ser una copia, acabas de modificar un objeto temporal en la memoria RAM.\n- Al terminar esa línea, `paso_1` no está asignado a ninguna variable persistente, por lo que el recolector de basura (Garbage Collector) de Python lo destruye inmediatamente.\n- El DataFrame original `df` nunca se enteró de la modificación.\n- Pandas detecta esta cadena de operaciones y lanza `SettingWithCopyWarning`: \"Ojo, intentaste asignar un valor sobre algo que probablemente era una copia temporal y tu cambio se ha perdido\".\n\nPara modificar datos sin riesgo, hay que fusionar la condición de filas y la columna objetivo en **un único par de corchetes**:\n\n```python\ndf.loc[df['edad'] > 30, 'compras'] = 0.0\n```\n\n"</script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@14/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      const raw = JSON.parse(document.getElementById('md-source').textContent);
+      const container = document.getElementById('md-render');
+      if (typeof marked !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: false });
+        container.innerHTML = marked.parse(raw);
+      } else {
+        container.innerHTML = '<pre>' + raw.replace(/</g, '&lt;') + '</pre>';
+      }
+
+      // Wrap tables for horizontal scroll
+      container.querySelectorAll('table').forEach((tbl) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+      });
+
+      // Highlight code blocks and attach copy buttons
+      container.querySelectorAll('pre code').forEach((block) => {
+        if (typeof hljs !== 'undefined') hljs.highlightElement(block);
+      });
+      container.querySelectorAll('pre').forEach((pre) => {
+        if (pre.querySelector('.copy-btn')) return;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.type = 'button';
+        btn.textContent = 'Copiar';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = '¡Copiado!';
+            setTimeout(() => (btn.textContent = 'Copiar'), 1800);
+          } catch {}
+        });
+        pre.appendChild(btn);
+      });
+
+      // Build dynamic TOC from h2 headings
+      const toc = document.getElementById('apunte-toc');
+      const headings = container.querySelectorAll('h2');
+      if (headings.length) {
+        toc.innerHTML = '';
+        headings.forEach((h, idx) => {
+          const id = 'sec-' + (idx + 1);
+          h.id = id;
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = h.textContent.trim();
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+      }
+
+      // Lightbox on rendered images
+      const imgs = container.querySelectorAll('img');
+      if (imgs.length) {
+        const lb = document.createElement('div');
+        lb.className = 'lightbox';
+        const lbImg = document.createElement('img');
+        lb.appendChild(lbImg);
+        document.body.appendChild(lb);
+        imgs.forEach((img) => {
+          img.addEventListener('click', () => {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') lb.classList.remove('open');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

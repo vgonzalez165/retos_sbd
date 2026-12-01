@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f9fb"/>
+      <stop offset="100%" stop-color="#e8f4f8"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#06212e" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="920" height="420" rx="18" fill="url(#abg)"/>
+  <text x="460" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="12.5" font-weight="700" fill="#0891b2" letter-spacing="1.2">PROTECCIÓN DE DATOS · RGPD</text>
+
+  <!-- Top node -->
+  <g filter="url(#sh)">
+    <rect x="285" y="54" width="350" height="78" rx="14" fill="#06212e"/>
+  </g>
+  <text x="460" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="#ffffff">Datos Originales / Identificables</text>
+  <text x="460" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#94a3b8">SIP, nombre completo, edad exacta, historial clínico</text>
+
+  <!-- Branches -->
+  <path d="M 460 132 L 460 162 Q 460 176 446 176 L 245 176 Q 231 176 231 190 L 231 208" fill="none" stroke="#0891b2" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <path d="M 460 132 L 460 162 Q 460 176 474 176 L 675 176 Q 689 176 689 190 L 689 208" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Left card: Seudonimización -->
+  <g filter="url(#sh)">
+    <rect x="56" y="218" width="350" height="168" rx="16" fill="#ffffff" stroke="#b6dde7" stroke-width="1.5"/>
+    <rect x="56" y="218" width="350" height="8" rx="4" fill="#0891b2"/>
+  </g>
+  <text x="82" y="260" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="800" fill="#06212e">Seudonimización</text>
+  <rect x="278" y="242" width="104" height="24" rx="12" fill="rgba(8,145,178,0.12)"/>
+  <text x="330" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0891b2">REVERSIBLE</text>
+
+  <text x="82" y="294" font-family="Inter, sans-serif" font-size="14" fill="#334155">• Reversible mediante clave o tabla de mapeo</text>
+  <text x="82" y="322" font-family="Inter, sans-serif" font-size="14" fill="#334155">• Reduce significativamente el riesgo</text>
+  <text x="82" y="350" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0e7490">• Sigue considerándose dato personal (RGPD)</text>
+
+  <!-- Right card: Anonimización -->
+  <g filter="url(#sh)">
+    <rect x="514" y="218" width="350" height="168" rx="16" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+    <rect x="514" y="218" width="350" height="8" rx="4" fill="#059669"/>
+  </g>
+  <text x="540" y="260" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="800" fill="#06212e">Anonimización</text>
+  <rect x="722" y="242" width="118" height="24" rx="12" fill="rgba(5,150,105,0.12)"/>
+  <text x="781" y="258" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#059669">IRREVERSIBLE</text>
+
+  <text x="540" y="294" font-family="Inter, sans-serif" font-size="14" fill="#334155">• Proceso irreversible (sin vuelta atrás)</text>
+  <text x="540" y="322" font-family="Inter, sans-serif" font-size="14" fill="#334155">• Ruptura total del vínculo con el individuo</text>
+  <text x="540" y="350" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#059669">• Fuera del ámbito regulatorio del RGPD</text>
+</svg>

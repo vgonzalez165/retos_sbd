@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas de Big Data — Portal de Retos | IES San Andrés</title>
+  <meta name="description" content="Portal de retos prácticos del módulo Sistemas de Big Data (5074) del Curso de Especialización en Inteligencia Artificial y Big Data en el IES San Andrés de Villabalter.">
+  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="home">
+
+  <!-- Navegación principal -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Inicio</a></li>
+          <li><a href="reto1.html">Reto 1</a></li>
+          <li><a href="reto2.html">Reto 2</a></li>
+          <li><a href="reto3.html">Reto 3</a></li>
+          <li><a href="reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero del módulo -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('assets/img/hero-sbd.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        IES San Andrés (Villabalter) · Curso de Especialización en IA y Big Data
+      </div>
+      <h1>Retos de Sistemas de Big Data</h1>
+      <p class="hero-lead">
+        Itinerario de aprendizaje basado en retos reales de ingeniería de datos: desde persistencia políglota y colas en tiempo real hasta inteligencia forense sobre grafos, procesamiento en streaming y cuadros de mando analíticos.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
+        <div class="meta-pill">Módulo: <strong>5074 · Sistemas de Big Data</strong></div>
+        <div class="meta-pill">Profesor: <strong>Víctor J. González</strong></div>
+        <div class="meta-pill">Metodología: <strong>4 Retos Prácticos en Equipo</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#retos" class="btn btn-primary">Explorar los 4 retos</a>
+        <a href="#curriculo" class="btn btn-ghost-dark">Ver RA y Criterios de Evaluación</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI Strip -->
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-value">4 Retos</div>
+        <div class="kpi-label">Proyectos reales end-to-end contenerizados con Docker</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">4 RA</div>
+        <div class="kpi-label">Cobertura íntegra del currículo oficial (RD 279/2021)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">NoSQL &amp; BI</div>
+        <div class="kpi-label">MongoDB, Redis, Neo4j, NetworkX, Streaming y Dashboards</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">70% / 30%</div>
+        <div class="kpi-label">Evaluación individual (código + memoria) y producto grupal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Introducción al módulo -->
+  <section class="section" id="modulo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Sobre el módulo</span>
+        <h2>Ingeniería de datos aplicada a escenarios reales</h2>
+        <p>
+          El módulo profesional <strong>Sistemas de Big Data (5074)</strong>, impartido en el <strong>IES San Andrés de Villabalter</strong>, capacita al alumnado para diseñar, desplegar y operar arquitecturas capaces de ingerir, almacenar, procesar y visualizar grandes volúmenes de información heterogénea.
+        </p>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <h4>Arquitecturas reproducibles</h4>
+          <p>Todos los retos se desarrollan sobre repositorios Git organizados y despliegues reproducibles con <code>Docker Compose</code>, simulando flujos de trabajo reales de equipos de ingeniería de datos.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Aprendizaje basado en retos</h4>
+          <p>Cada reto plantea un problema de dominio concreto (sanidad, ciberseguridad blockchain, telemetría en streaming y analítica ejecutiva) que obliga a elegir la tecnología adecuada para cada necesidad.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Trabajo ágil con Kanban y defensa en vivo</h4>
+          <p>Los equipos planifican sus sprints en tableros Kanban y defienden su solución en demostraciones en directo ante inyecciones de datos y pruebas prácticas individuales.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Trazabilidad curricular completa</h4>
+          <p>Cada enunciado está alineado directamente con los <strong>Resultados de Aprendizaje (RA)</strong> y <strong>Criterios de Evaluación (CE)</strong> oficiales del módulo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de los 4 retos -->
+  <section class="section section-alt" id="retos">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Itinerario del curso</span>
+        <h2>Los 4 Retos del Módulo</h2>
+        <p>
+          Accede al enunciado completo, arquitectura, planificación semanal y rúbrica de evaluación de cada reto.
+        </p>
+      </div>
+
+      <div class="challenges-grid">
+
+        <!-- RETO 1 -->
+        <article class="challenge-card">
+          <div class="challenge-card-media">
+            <img src="assets/img/hero-reto1.jpg" alt="Ilustración representativa del Reto 1: Sistema de triaje y trazabilidad de urgencias hospitalarias">
+            <div class="challenge-card-overlay">
+              <span class="challenge-num">RETO 01</span>
+              <span class="badge badge-active">Disponible</span>
+            </div>
+          </div>
+          <div class="challenge-card-body">
+            <div class="challenge-ut">UT02 · Persistencia documental, caché y procesamiento ETL</div>
+            <h3>Sistema de Triaje y Trazabilidad de Urgencias Hospitalarias</h3>
+            <p>
+              Modernización del servicio de urgencias de un hospital combinando migración batch histórica con Pandas hacia <strong>MongoDB</strong> y gestión en tiempo real de colas de prioridad Manchester y boxes mediante <strong>Redis</strong> y una API REST.
+            </p>
+            <div class="tag-row">
+              <span class="badge badge-ra">RA1: c, d, f</span>
+              <span class="badge badge-ra">RA3: a, b, d</span>
+              <span class="badge badge-tech">Pandas</span>
+              <span class="badge badge-tech">MongoDB</span>
+              <span class="badge badge-tech">Redis</span>
+              <span class="badge badge-tech">Docker</span>
+            </div>
+            <div class="challenge-card-footer">
+              <span class="duration-meta">7 semanas · 14 h presenciales</span>
+              <div class="apunte-actions">
+                <a href="reto1.html#apuntes" class="btn btn-outline btn-sm">Apuntes (6)</a>
+                <a href="reto1.html" class="btn btn-primary btn-sm">Ver Reto 1 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- RETO 2 -->
+        <article class="challenge-card">
+          <div class="challenge-card-media">
+            <img src="assets/img/hero-reto2.jpg" alt="Ilustración representativa del Reto 2: ChainTrace, rastreo de fondos y topología de grafos en Blockchain">
+            <div class="challenge-card-overlay">
+              <span class="challenge-num">RETO 02</span>
+              <span class="badge badge-active">Disponible</span>
+            </div>
+          </div>
+          <div class="challenge-card-body">
+            <div class="challenge-ut">UT03 · Grafos, algoritmia y redes complejas</div>
+            <h3>ChainTrace: Rastreo de Fondos y Topología de Grafos en Blockchain</h3>
+            <p>
+              Investigación forense tras el drenaje de fondos del protocolo <em>NovaSwap</em>. Ingesta por lotes en <strong>Neo4j v5</strong>, caza de patrones de lavado en <strong>Cypher</strong> (<em>wash trading</em>, <em>smurfing</em>, rutas a exchanges No-KYC) y análisis de centralidad en <strong>NetworkX</strong>.
+            </p>
+            <div class="tag-row">
+              <span class="badge badge-ra">RA1: a, b, e</span>
+              <span class="badge badge-ra">RA3: e</span>
+              <span class="badge badge-ra">RA4: a, e</span>
+              <span class="badge badge-tech">Neo4j</span>
+              <span class="badge badge-tech">Cypher</span>
+              <span class="badge badge-tech">NetworkX</span>
+            </div>
+            <div class="challenge-card-footer">
+              <span class="duration-meta">5 semanas · 10 h presenciales</span>
+              <div class="apunte-actions">
+                <a href="reto2.html#apuntes" class="btn btn-outline btn-sm">Apuntes (2)</a>
+                <a href="reto2.html" class="btn btn-primary btn-sm">Ver Reto 2 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- RETO 3 -->
+        <article class="challenge-card">
+          <div class="challenge-card-media">
+            <img src="assets/img/hero-reto3.jpg" alt="Ilustración representativa del Reto 3: Procesamiento distribuido y streaming de datos">
+            <div class="challenge-card-overlay">
+              <span class="challenge-num">RETO 03</span>
+              <span class="badge badge-soon">Próximamente</span>
+            </div>
+          </div>
+          <div class="challenge-card-body">
+            <div class="challenge-ut">UT04 · Procesamiento distribuido y streaming de datos</div>
+            <h3>Arquitectura de Ingesta y Procesamiento en Streaming a Gran Escala</h3>
+            <p>
+              Diseño de pipelines de procesamiento distribuido y eventos en flujo continuo para ingesta masiva, agregaciones por ventanas temporales y almacenamiento analítico escalable en entornos Big Data.
+            </p>
+            <div class="tag-row">
+              <span class="badge badge-ra">RA2: c, d</span>
+              <span class="badge badge-ra">RA3: c, f</span>
+              <span class="badge badge-tech">Streaming</span>
+              <span class="badge badge-tech">Procesamiento Distribuido</span>
+              <span class="badge badge-tech">Docker</span>
+            </div>
+            <div class="challenge-card-footer">
+              <span class="duration-meta">En preparación · Próxima publicación</span>
+              <a href="reto3.html" class="btn btn-outline">Ver avance →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- RETO 4 -->
+        <article class="challenge-card">
+          <div class="challenge-card-media">
+            <img src="assets/img/hero-reto4.jpg" alt="Ilustración representativa del Reto 4: Cuadros de mando y visualización avanzada de datos">
+            <div class="challenge-card-overlay">
+              <span class="challenge-num">RETO 04</span>
+              <span class="badge badge-soon">Próximamente</span>
+            </div>
+          </div>
+          <div class="challenge-card-body">
+            <div class="challenge-ut">UT05 · Business Intelligence, cuadros de mando y visualización</div>
+            <h3>Observatorio Analítico y Cuadros de Mando Interactivos</h3>
+            <p>
+              Explotación visual y toma de decisiones basada en datos: cruce multidimensional de variables, diseño de cuadros de mando interactivos, indicadores clave (KPI) y presentación ejecutiva de resultados.
+            </p>
+            <div class="tag-row">
+              <span class="badge badge-ra">RA2: a, b, c, d</span>
+              <span class="badge badge-ra">RA4: b, c, d</span>
+              <span class="badge badge-tech">Dashboards</span>
+              <span class="badge badge-tech">Visualización</span>
+              <span class="badge badge-tech">BI</span>
+            </div>
+            <div class="challenge-card-footer">
+              <span class="duration-meta">En preparación · Próxima publicación</span>
+              <a href="reto4.html" class="btn btn-outline">Ver avance →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Relación de Resultados de Aprendizaje y Criterios de Evaluación -->
+  <section class="section" id="curriculo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Marco curricular · RD 279/2021</span>
+        <h2>Resultados de Aprendizaje y Criterios de Evaluación</h2>
+        <p>
+          Relación oficial de los <strong>Resultados de Aprendizaje (RA)</strong> del módulo <em>5074 · Sistemas de Big Data</em> y su correspondencia con cada uno de los 4 retos del curso.
+        </p>
+      </div>
+
+      <!-- Tarjetas de los 4 RA -->
+      <div class="ra-grid">
+        <div class="ra-card">
+          <div class="ra-card-head">
+            <span class="ra-title">RA1 · Técnicas de análisis e integración</span>
+            <span class="badge badge-ra">Retos 1 y 2</span>
+          </div>
+          <p>Aplica técnicas de análisis de datos que integran, procesan y analizan la información, adaptando e implementando sistemas que las utilicen (fuentes heterogéneas, estructuras complejas y arquitecturas NoSQL).</p>
+        </div>
+        <div class="ra-card">
+          <div class="ra-card-head">
+            <span class="ra-title">RA2 · Cuadros de mando y entornos computacionales</span>
+            <span class="badge badge-ra">Retos 3 y 4</span>
+          </div>
+          <p>Configura cuadros de mando en diferentes entornos computacionales usando técnicas de análisis de datos, cruce de variables y representación orientada a la toma de decisiones.</p>
+        </div>
+        <div class="ra-card">
+          <div class="ra-card-head">
+            <span class="ra-title">RA3 · Gestión y almacenamiento de grandes conjuntos</span>
+            <span class="badge badge-ra">Retos 1, 2 y 3</span>
+          </div>
+          <p>Gestiona y almacena datos facilitando la búsqueda de respuestas en grandes conjuntos de datos: persistencia políglota, optimización de consultas, contenerización y cumplimiento normativo/seguridad.</p>
+        </div>
+        <div class="ra-card">
+          <div class="ra-card-head">
+            <span class="ra-title">RA4 · Herramientas de visualización de datos</span>
+            <span class="badge badge-ra">Retos 2 y 4</span>
+          </div>
+          <p>Aplica herramientas para la visualización de datos utilizadas en las soluciones Big Data, facilitando las tareas de análisis, interpretación topológica y presentación de resultados.</p>
+        </div>
+      </div>
+
+      <!-- Filtro interactivo por RA -->
+      <div class="filter-bar" role="group" aria-label="Filtrar tabla por Resultado de Aprendizaje">
+        <button class="filter-btn active" type="button" data-filter="all">Todos los retos</button>
+        <button class="filter-btn" type="button" data-filter="RA1">RA1</button>
+        <button class="filter-btn" type="button" data-filter="RA2">RA2</button>
+        <button class="filter-btn" type="button" data-filter="RA3">RA3</button>
+        <button class="filter-btn" type="button" data-filter="RA4">RA4</button>
+      </div>
+
+      <!-- Tabla relacional Retos <-> RA <-> CE -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reto</th>
+              <th>Unidad de Trabajo</th>
+              <th>Resultados de Aprendizaje</th>
+              <th>Criterios de Evaluación</th>
+              <th>Competencias clave evaluadas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-ra="RA1 RA3">
+              <td><strong><a href="reto1.html">Reto 1: Urgencias Hospitalarias</a></strong></td>
+              <td>UT02. Persistencia documental, caché y ETL</td>
+              <td>
+                <span class="badge badge-ra">RA1</span>
+                <span class="badge badge-ra">RA3</span>
+              </td>
+              <td><code>RA1.c</code> <code>RA1.d</code> <code>RA1.f</code><br><code>RA3.a</code> <code>RA3.b</code> <code>RA3.d</code></td>
+              <td>Integración de fuentes heterogéneas (CSV + JSON), ETL en Pandas, persistencia políglota (MongoDB + Redis), colas en tiempo real, Docker y anonimización RGPD.</td>
+            </tr>
+            <tr data-ra="RA1 RA3 RA4">
+              <td><strong><a href="reto2.html">Reto 2: ChainTrace (Blockchain)</a></strong></td>
+              <td>UT03. Grafos, algoritmia y redes complejas</td>
+              <td>
+                <span class="badge badge-ra">RA1</span>
+                <span class="badge badge-ra">RA3</span>
+                <span class="badge badge-ra">RA4</span>
+              </td>
+              <td><code>RA1.a</code> <code>RA1.b</code> <code>RA1.e</code><br><code>RA3.e</code><br><code>RA4.a</code> <code>RA4.e</code></td>
+              <td>Modelado de grafos de propiedades en Neo4j, carga por lotes (<code>UNWIND</code>), consultas topológicas en Cypher, métricas de centralidad en NetworkX y visualización forense.</td>
+            </tr>
+            <tr data-ra="RA2 RA3">
+              <td><strong><a href="reto3.html">Reto 3: Streaming Distribuido</a></strong> <span class="badge badge-soon">Previsto</span></td>
+              <td>UT04. Procesamiento distribuido y streaming</td>
+              <td>
+                <span class="badge badge-ra">RA2</span>
+                <span class="badge badge-ra">RA3</span>
+              </td>
+              <td><code>RA2.c</code> <code>RA2.d</code><br><code>RA3.c</code> <code>RA3.f</code></td>
+              <td>Ingesta de eventos en flujo continuo, procesamiento distribuido, almacenamiento escalable y monitorización de métricas operativas en tiempo real.</td>
+            </tr>
+            <tr data-ra="RA2 RA4">
+              <td><strong><a href="reto4.html">Reto 4: Observatorio BI y Dashboards</a></strong> <span class="badge badge-soon">Previsto</span></td>
+              <td>UT05. Business Intelligence y visualización</td>
+              <td>
+                <span class="badge badge-ra">RA2</span>
+                <span class="badge badge-ra">RA4</span>
+              </td>
+              <td><code>RA2.a</code> <code>RA2.b</code> <code>RA2.c</code> <code>RA2.d</code><br><code>RA4.b</code> <code>RA4.c</code> <code>RA4.d</code></td>
+              <td>Configuración de cuadros de mando interactivos, cruce multivariable de indicadores, librerías y herramientas de visualización Big Data y presentación de resultados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>IES San Andrés · Villabalter</strong>
+          <span>Sistemas de Big Data (5074) · Curso de Especialización en Inteligencia Artificial y Big Data</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        Profesor: <strong>Víctor J. González</strong> · Portal de Retos del Alumnado
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

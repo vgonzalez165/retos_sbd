@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+  <defs>
+    <linearGradient id="bgDark4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <marker id="arrEm4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrRed4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="470" rx="18" fill="url(#bgDark4)"/>
+  <rect x="1" y="1" width="958" height="468" rx="17" fill="none" stroke="#10b981" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#10b981" letter-spacing="1.4">MÓDULOS 3 Y 4.3 · ANALÍTICA EN NETWORKX</text>
+  <text x="36" y="72" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#f8fafc">Regla de Comprobación de Nodos Puente y Simulación de Takedown</text>
+
+  <!-- Left Panel: Regla de comprobación de nodos puente -->
+  <rect x="36" y="102" width="430" height="334" rx="16" fill="#141f38" stroke="#22d3ee" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="251" y="134" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800" fill="#f8fafc">Regla de Comprobación de Nodos Puente</text>
+
+  <!-- Left edges -->
+  <g stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrEm4)">
+    <line x1="104" y1="212" x2="210" y2="254"/>
+    <line x1="104" y1="268" x2="206" y2="268"/>
+    <line x1="104" y1="324" x2="210" y2="282"/>
+    <line x1="294" y1="254" x2="394" y2="212"/>
+    <line x1="296" y1="268" x2="394" y2="268"/>
+    <line x1="294" y1="282" x2="394" y2="324"/>
+  </g>
+  <!-- Left outer nodes -->
+  <g fill="#0f172a" stroke="#64748b" stroke-width="1.8">
+    <circle cx="84" cy="212" r="16"/><circle cx="84" cy="268" r="16"/><circle cx="84" cy="324" r="16"/>
+    <circle cx="416" cy="212" r="16"/><circle cx="416" cy="268" r="16"/><circle cx="416" cy="324" r="16"/>
+  </g>
+  <!-- Center Bridge Node -->
+  <circle cx="251" cy="268" r="36" fill="#070b14" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="251" cy="268" r="22" fill="rgba(34,211,238,0.18)" stroke="#22d3ee" stroke-width="2"/>
+  <text x="251" y="272" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#ffffff">PUENTE</text>
+
+  <!-- Metric pills -->
+  <rect x="136" y="156" width="230" height="28" rx="14" fill="#070b14" stroke="#f59e0b" stroke-opacity="0.7"/>
+  <text x="251" y="174" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">betweenness &gt; Percentil 90</text>
+
+  <rect x="136" y="346" width="230" height="28" rx="14" fill="#070b14" stroke="#22d3ee" stroke-opacity="0.7"/>
+  <text x="251" y="364" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#22d3ee">0.95 &lt;= ratio_flujo &lt;= 1.05</text>
+
+  <rect x="136" y="386" width="230" height="28" rx="14" fill="#070b14" stroke="#10b981" stroke-opacity="0.7"/>
+  <text x="251" y="404" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#34d399">retencion_media_min &lt; 30</text>
+
+  <!-- Right Panel: Takedown -->
+  <rect x="494" y="102" width="430" height="334" rx="16" fill="#141f38" stroke="#f43f5e" stroke-opacity="0.38" stroke-width="1.5"/>
+  <text x="709" y="134" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#f8fafc">Simulación de Takedown (Top-5)</text>
+
+  <!-- Incoming arrows -->
+  <g stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrEm4)">
+    <line x1="562" y1="212" x2="668" y2="254"/>
+    <line x1="562" y1="268" x2="664" y2="268"/>
+    <line x1="562" y1="324" x2="668" y2="282"/>
+  </g>
+  <!-- Broken outgoing arrows -->
+  <g stroke="#f43f5e" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#arrRed4)">
+    <line x1="752" y1="254" x2="852" y2="212"/>
+    <line x1="754" y1="268" x2="852" y2="268"/>
+    <line x1="752" y1="282" x2="852" y2="324"/>
+  </g>
+  <!-- Outer nodes -->
+  <g fill="#0f172a" stroke="#64748b" stroke-width="1.8">
+    <circle cx="542" cy="212" r="16"/><circle cx="542" cy="268" r="16"/><circle cx="542" cy="324" r="16"/>
+  </g>
+  <g fill="#1a1020" stroke="#f43f5e" stroke-width="1.8">
+    <circle cx="874" cy="212" r="16"/><circle cx="874" cy="268" r="16"/><circle cx="874" cy="324" r="16"/>
+  </g>
+  <text x="874" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#fda4af">Exchanges</text>
+  <text x="874" y="362" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#fda4af">No-KYC</text>
+
+  <!-- Blocked Node -->
+  <circle cx="709" cy="268" r="36" fill="#2a0f18" stroke="#f43f5e" stroke-width="3"/>
+  <path d="M 695 254 L 723 282 M 723 254 L 695 282" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="614" y="330" width="190" height="32" rx="16" fill="rgba(244,63,94,0.18)" stroke="#f43f5e"/>
+  <text x="709" y="350" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#fda4af">NODO INTERVENIDO</text>
+
+  <text x="709" y="394" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#cbd5e1">Mide el % de rutas Wallet → Exchange No-KYC</text>
+  <text x="709" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" fill="#cbd5e1">interrumpidas tras G.remove_nodes_from(top5)</text>
+</svg>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 3: Streaming Distribuido — Sistemas de Big Data | IES San Andrés</title>
+  <meta name="description" content="Avance del Reto 3 del módulo Sistemas de Big Data: Arquitectura de ingesta y procesamiento distribuido en streaming.">
+  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="reto3">
+
+  <!-- Navegación -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <span class="brand-text">
+          Sistemas de Big Data
+          <span class="brand-sub">IES San Andrés · CE en IA y Big Data (5074)</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reto1.html">Reto 1</a></li>
+          <li><a href="reto2.html">Reto 2</a></li>
+          <li><a href="reto3.html" class="active">Reto 3</a></li>
+          <li><a href="reto4.html">Reto 4</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Reto 3 -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('assets/img/hero-reto3.jpg');"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Reto 03 · UT04: Procesamiento distribuido y streaming · Próximamente
+      </div>
+      <h1>Arquitectura de Ingesta y Procesamiento en Streaming a Gran Escala</h1>
+      <p class="hero-lead">
+        Diseño y despliegue de pipelines distribuidos para la captura, transformación por ventanas temporales y almacenamiento escalable de flujos continuos de eventos de alta velocidad.
+      </p>
+      <div class="hero-meta-grid">
+        <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
+        <div class="meta-pill">Estado: <strong>En preparación</strong></div>
+        <div class="meta-pill">Profesor: <strong>Víctor J. González</strong></div>
+        <div class="meta-pill">RA2: <strong>c, d</strong></div>
+        <div class="meta-pill">RA3: <strong>c, f</strong></div>
+      </div>
+      <div class="hero-actions">
+        <a href="#objetivos" class="btn btn-primary">Ver objetivos previstos</a>
+        <a href="index.html#curriculo" class="btn btn-ghost-dark">Ver matriz de RA y CE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <div class="container challenge-layout">
+
+    <aside class="toc-sidebar" aria-label="Índice del reto">
+      <div class="toc-title">Índice · Reto 3</div>
+      <ul class="toc-list">
+        <li><a href="#estado">1. Estado de publicación</a></li>
+        <li><a href="#objetivos">2. Objetivos y alcance</a></li>
+        <li><a href="#curriculo">3. RA y Criterios asociados</a></li>
+        <li><a href="#evaluacion">4. Estructura de evaluación</a></li>
+      </ul>
+    </aside>
+
+    <main>
+
+      <section class="content-block" id="estado">
+        <h2><span class="sec-num">1</span> Enunciado en preparación</h2>
+        <div class="callout callout-warn">
+          <div class="callout-title">Próxima publicación del enunciado completo</div>
+          <p>
+            Esta página está preparada con la identidad visual y estructura del <strong>Reto 3</strong>. El enunciado detallado, datasets, arquitectura definitiva y cronograma semanal se publicarán al finalizar el Reto 2.
+          </p>
+        </div>
+        <figure class="figure-card">
+          <img src="assets/img/hero-reto3.jpg" alt="Ilustración temática del Reto 3: flujos de datos en streaming y procesamiento distribuido">
+          <figcaption class="figure-caption">Temática visual del Reto 3: ingestión de alta velocidad y procesamiento distribuido de eventos.</figcaption>
+        </figure>
+      </section>
+
+      <section class="content-block" id="objetivos">
+        <h2><span class="sec-num">2</span> Objetivos técnicos previstos</h2>
+        <div class="mini-grid">
+          <div class="mini-card">
+            <h4>Ingesta orientada a eventos</h4>
+            <p>Captura desacoplada de productores de telemetría en tiempo real mediante colas de mensajería distribuidas y particionamiento tolerante a fallos.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Procesamiento por ventanas</h4>
+            <p>Agregaciones en flujo continuo (ventanas deslizantes y de salto), detección de anomalías en tiempo real y enriquecimiento de eventos.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Almacenamiento escalable</h4>
+            <p>Persistencia optimizada para consultas analíticas masivas sobre datos históricos y en caliente, desplegada con <code>Docker Compose</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Monitorización operativa</h4>
+            <p>Observabilidad del rendimiento del pipeline, control de latencia, backpressure y verificación de integridad extremo a extremo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-block" id="curriculo">
+        <h2><span class="sec-num">3</span> Resultados de Aprendizaje y Criterios</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Resultado de Aprendizaje</th>
+                <th>Criterios previstos</th>
+                <th>Enfoque en el Reto 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RA2</strong> · Configura cuadros de mando en diferentes entornos computacionales</td>
+                <td><code>RA2.c</code> <code>RA2.d</code></td>
+                <td>Explotación de métricas en tiempo real y técnicas analíticas/predictivas sobre flujos de eventos.</td>
+              </tr>
+              <tr>
+                <td><strong>RA3</strong> · Gestiona y almacena datos en grandes conjuntos</td>
+                <td><code>RA3.c</code> <code>RA3.f</code></td>
+                <td>Arquitecturas distribuidas de almacenamiento masivo, escalabilidad, eficiencia y recuperación ante fallos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-block" id="evaluacion">
+        <h2><span class="sec-num">4</span> Estructura de evaluación</h2>
+        <p>
+          Siguiendo la dinámica del módulo, la evaluación combinará el producto técnico contenerizado en equipo (<strong>30%</strong>) con la evaluación individual de dominio del código, evidencias y coevaluación (<strong>70%</strong>).
+        </p>
+      </section>
+
+      <nav class="challenge-pager" aria-label="Navegación entre retos">
+        <a href="reto2.html" class="pager-link">
+          <span class="pager-label">← Reto anterior</span>
+          <span class="pager-title">Reto 2: ChainTrace (Blockchain)</span>
+        </a>
+        <a href="reto4.html" class="pager-link next">
+          <span class="pager-label">Siguiente reto →</span>
+          <span class="pager-title">Reto 4: Observatorio BI y Dashboards</span>
+        </a>
+      </nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <img src="assets/img/logo-ies-san-andres.png" alt="Logo IES San Andrés">
+        </span>
+        <div class="footer-brand-info">
+          <strong>Reto 3 · Streaming Distribuido</strong>
+          <span>IES San Andrés (Villabalter) · Sistemas de Big Data (5074)</span>
+        </div>
+      </div>
+      <div class="footer-meta">Profesor: <strong>Víctor J. González</strong> · <a href="index.html" style="color:#fb923c;">Volver al inicio</a></div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
