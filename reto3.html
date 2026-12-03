@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reto 3: Streaming Distribuido — Sistemas de Big Data | IES San Andrés</title>
   <meta name="description" content="Avance del Reto 3 del módulo Sistemas de Big Data: Arquitectura de ingesta y procesamiento distribuido en streaming.">
-  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon-sbd.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -54,8 +54,9 @@
         <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
         <div class="meta-pill">Estado: <strong>En preparación</strong></div>
         <div class="meta-pill">Profesor: <strong>Víctor J. González</strong></div>
-        <div class="meta-pill">RA2: <strong>c, d</strong></div>
-        <div class="meta-pill">RA3: <strong>c, f</strong></div>
+        <div class="meta-pill">RA1: <strong>g</strong></div>
+        <div class="meta-pill">RA3: <strong>c</strong></div>
+        <div class="meta-pill">RA4: <strong>c, d</strong></div>
       </div>
       <div class="hero-actions">
         <a href="#objetivos" class="btn btn-primary">Ver objetivos previstos</a>
@@ -97,20 +98,20 @@
         <h2><span class="sec-num">2</span> Objetivos técnicos previstos</h2>
         <div class="mini-grid">
           <div class="mini-card">
-            <h4>Ingesta orientada a eventos</h4>
-            <p>Captura desacoplada de productores de telemetría en tiempo real mediante colas de mensajería distribuidas y particionamiento tolerante a fallos.</p>
+            <h4>Ingesta y almacenamiento distribuido</h4>
+            <p>Captura desacoplada de flujos de telemetría en tiempo real y almacenamiento distribuido y redundante en un clúster tolerante a fallos.</p>
           </div>
           <div class="mini-card">
-            <h4>Procesamiento por ventanas</h4>
-            <p>Agregaciones en flujo continuo (ventanas deslizantes y de salto), detección de anomalías en tiempo real y enriquecimiento de eventos.</p>
+            <h4>Procesamiento eficiente en streaming</h4>
+            <p>Comparativa y despliegue de aplicaciones distribuidas para el procesamiento rápido, eficiente y eficaz por ventanas temporales.</p>
           </div>
           <div class="mini-card">
-            <h4>Almacenamiento escalable</h4>
-            <p>Persistencia optimizada para consultas analíticas masivas sobre datos históricos y en caliente, desplegada con <code>Docker Compose</code>.</p>
+            <h4>Escalabilidad ante grandes volúmenes</h4>
+            <p>Persistencia y procesamiento sobre ingentes cantidades de datos heterogéneos para extraer valor, desplegados de forma reproducible con <code>Docker Compose</code>.</p>
           </div>
           <div class="mini-card">
-            <h4>Monitorización operativa</h4>
-            <p>Observabilidad del rendimiento del pipeline, control de latencia, backpressure y verificación de integridad extremo a extremo.</p>
+            <h4>Coste, calidad y observabilidad</h4>
+            <p>Evaluación de criterios de coste y calidad del sistema Big Data, control de latencia, backpressure e integridad extremo a extremo.</p>
           </div>
         </div>
       </section>
@@ -128,14 +129,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>RA2</strong> · Configura cuadros de mando en diferentes entornos computacionales</td>
-                <td><code>RA2.c</code> <code>RA2.d</code></td>
-                <td>Explotación de métricas en tiempo real y técnicas analíticas/predictivas sobre flujos de eventos.</td>
+                <td><strong>RA1</strong> · Aplica técnicas de análisis de datos que integran, procesan y analizan la información</td>
+                <td><code>RA1.g</code></td>
+                <td>Determinación de criterios de coste y calidad necesarios para la eficacia y eficiencia de la implementación Big Data.</td>
               </tr>
               <tr>
-                <td><strong>RA3</strong> · Gestiona y almacena datos en grandes conjuntos</td>
-                <td><code>RA3.c</code> <code>RA3.f</code></td>
-                <td>Arquitecturas distribuidas de almacenamiento masivo, escalabilidad, eficiencia y recuperación ante fallos.</td>
+                <td><strong>RA3</strong> · Gestiona y almacena datos facilitando la búsqueda de respuestas en grandes conjuntos</td>
+                <td><code>RA3.c</code></td>
+                <td>Almacenamiento y procesamiento de ingentes cantidades de datos heterogéneos para descubrir su valor.</td>
+              </tr>
+              <tr>
+                <td><strong>RA4</strong> · Aplica herramientas para la visualización de datos utilizadas en las soluciones Big Data</td>
+                <td><code>RA4.c</code> <code>RA4.d</code></td>
+                <td>Almacenamiento distribuido y redundante en clúster y selección de aplicaciones que facilitan el procesamiento rápido, eficiente y eficaz.</td>
               </tr>
             </tbody>
           </table>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="stackGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo redondeado de alto contraste -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" stroke="#6366f1" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Enlaces de flujo distribuido / grafo -->
+  <g stroke="#94a3b8" stroke-opacity="0.72" stroke-width="2.1" stroke-linecap="round" fill="none">
+    <line x1="31" y1="23" x2="44" y2="19"/>
+    <line x1="31" y1="32" x2="46" y2="33"/>
+    <line x1="31" y1="41" x2="43" y2="46"/>
+    <line x1="48" y1="23" x2="50" y2="29"/>
+    <line x1="50" y1="37" x2="47" y2="42"/>
+  </g>
+
+  <!-- Pila de almacenamiento Big Data (cilindro de 3 niveles) -->
+  <path d="M12 22 V42 C12 45.6 32 45.6 32 42 V22 Z" fill="url(#stackGrad)" stroke="#818cf8" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="22" cy="22" rx="10" ry="4.2" fill="#22d3ee" stroke="#cffafe" stroke-width="1.5"/>
+  <path d="M12 29 C12 32.5 32 32.5 32 29" fill="none" stroke="#cffafe" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M12 36 C12 39.5 32 39.5 32 36" fill="none" stroke="#a5b4fc" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Nodos conectados (grafos, streaming y analítica) -->
+  <circle cx="48" cy="19" r="4.6" fill="#22d3ee" stroke="#ecfeff" stroke-width="1.4"/>
+  <circle cx="50" cy="33" r="4.6" fill="#34d399" stroke="#ecfdf5" stroke-width="1.4"/>
+  <circle cx="47" cy="46" r="4.4" fill="#a5b4fc" stroke="#eef2ff" stroke-width="1.4"/>
+</svg>

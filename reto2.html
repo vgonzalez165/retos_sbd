@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reto 2: ChainTrace (Blockchain Forensics) — Sistemas de Big Data | IES San Andrés</title>
   <meta name="description" content="Enunciado completo del Reto 2: ChainTrace. Rastreo de fondos y topología de grafos en Blockchain con Neo4j, Cypher y NetworkX.">
-  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon-sbd.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
       </div>
       <h1>ChainTrace: Rastreo de Fondos y Topología de Grafos en Blockchain</h1>
       <p class="hero-lead">
-        Unidad de inteligencia forense <strong>ChainSentinel</strong>: despliega un grafo de transacciones en <strong>Neo4j v5</strong>, caza patrones de blanqueo en <strong>Cypher</strong> y aplica la regla de comprobación de nodos puente con <strong>NetworkX</strong> y <strong>Pandas</strong>.
+        Unidad de inteligencia forense <strong>ChainTrace</strong>: despliega un grafo de transacciones en <strong>Neo4j v5</strong>, caza patrones de blanqueo en <strong>Cypher</strong> y aplica la regla de comprobación de nodos puente con <strong>NetworkX</strong> y <strong>Pandas</strong>.
       </p>
       <div class="hero-meta-grid">
         <div class="meta-pill">Centro: <strong>IES San Andrés (Villabalter)</strong></div>
@@ -59,7 +59,8 @@
         <div class="meta-pill">RA4: <strong>a, e</strong></div>
       </div>
       <div class="hero-actions">
-        <a href="#apuntes" class="btn btn-primary">Ver apuntes y presentaciones</a>
+        <a href="#apuntes" class="btn btn-primary">Ver apuntes y notebook</a>
+        <a href="#datos" class="btn btn-ghost-dark">Descargar datasets</a>
         <a href="#modulos" class="btn btn-ghost-dark">Explorar módulos técnicos</a>
         <a href="#planificacion" class="btn btn-ghost-dark">Planificación (5 semanas)</a>
       </div>
@@ -82,7 +83,8 @@
         <li><a href="#modulo4">7. Módulo 4: QA y Peeling</a></li>
         <li><a href="#planificacion">8. Planificación (5 semanas)</a></li>
         <li><a href="#evaluacion">9. Evaluación</a></li>
-        <li><a href="#apuntes">10. Apuntes y presentaciones</a></li>
+        <li><a href="#datos">10. Datasets de trabajo</a></li>
+        <li><a href="#apuntes">11. Apuntes y notebook</a></li>
       </ul>
     </aside>
 
@@ -96,7 +98,7 @@
           El protocolo descentralizado <em>NovaSwap</em> ha sufrido un drenaje de fondos. Los atacantes están dispersando el botín a través de una red de carteras puente (<em>mulas</em>), mezcladores (<em>mixers</em>) y transacciones circulares antes de retirar el dinero en casas de cambio sin verificación de identidad (<strong>Exchanges No-KYC</strong>).
         </p>
         <p>
-          Vuestro equipo actúa como la unidad de inteligencia forense <strong>ChainSentinel</strong> y recibirá dos archivos de entrada:
+          Vuestro equipo actúa como la unidad de inteligencia forense <strong>ChainTrace</strong> y recibirá dos archivos de entrada:
         </p>
         <div class="mini-grid">
           <div class="mini-card">
@@ -111,7 +113,7 @@
         <div class="callout callout-warn">
           <div class="callout-title">Regla de validación obligatoria</div>
           <p>
-            Primero validad todo sobre <code>data_test/</code> (conjunto pequeño que incluye <code>solucion_test.json</code>). Una vez coincidan vuestros resultados, limpiad Neo4j y ejecutad sobre <code>data_forense/</code> para redactar <code>docs/acta_acusacion_forense.md</code> y preparar la defensa en vivo.
+            Primero validad todo sobre <code>data_test/</code> (conjunto pequeño que incluye <code>solucion_test.json</code>). Una vez coincidan vuestros resultados, limpiad Neo4j y ejecutad sobre <code>data_forense/</code> para redactar <code>docs/acta_acusacion_forense.md</code> y preparar la defensa en vivo. Podéis descargar ambos conjuntos en <a href="#datos">Datasets de trabajo</a>.
           </p>
         </div>
       </section>
@@ -328,10 +330,156 @@
         </div>
       </section>
 
-      <!-- 10. Contenidos y Apuntes asociados -->
+      <!-- 10. Datasets de trabajo -->
+      <section class="content-block" id="datos">
+        <h2><span class="sec-num">10</span> Datasets de trabajo</h2>
+        <p>
+          El reto incluye dos conjuntos de datos independientes. Validación primero: ejecutad y comprobad todos los módulos sobre <code>data_test/</code> comparando vuestros hallazgos con <code>solucion_test.json</code>; después vaciad Neo4j y ejecutad sobre <code>data_forense/</code> para generar las evidencias definitivas y el informe <code>docs/acta_acusacion_forense.md</code>.
+        </p>
+
+        <div class="mini-grid">
+          <div class="dataset-card">
+            <div class="dataset-card-head">
+              <h3><code>data_test/</code></h3>
+              <span class="badge badge-active">Validación · Con solución</span>
+            </div>
+            <div class="dataset-stats">
+              <span class="badge badge-tech">39 nodos</span>
+              <span class="badge badge-tech">4 bloques</span>
+              <span class="badge badge-tech">61 transacciones</span>
+            </div>
+            <p class="dataset-desc">
+              Conjunto reducido para verificar la ingesta, consultas Cypher, analítica en NetworkX y auditoría de <em>peeling chains</em> comparando contra <code>solucion_test.json</code>.
+            </p>
+            <ul class="dataset-files">
+              <li>
+                <a href="datos/reto2/data_test/nodos_carteras.csv" download class="dataset-file-link">
+                  <span>nodos_carteras.csv</span>
+                  <span class="dataset-file-meta">1,3 KB · ⬇</span>
+                </a>
+              </li>
+              <li>
+                <a href="datos/reto2/data_test/bloques_transacciones.json" download class="dataset-file-link">
+                  <span>bloques_transacciones.json</span>
+                  <span class="dataset-file-meta">16,3 KB · ⬇</span>
+                </a>
+              </li>
+              <li>
+                <a href="datos/reto2/data_test/solucion_test.json" download class="dataset-file-link">
+                  <span>solucion_test.json</span>
+                  <span class="dataset-file-meta">1,1 KB · ⬇</span>
+                </a>
+              </li>
+            </ul>
+            <div class="dataset-actions">
+              <a href="datos/reto2/data_test.zip" download class="btn btn-primary btn-sm">⬇ Descargar data_test.zip</a>
+            </div>
+          </div>
+
+          <div class="dataset-card">
+            <div class="dataset-card-head">
+              <h3><code>data_forense/</code></h3>
+              <span class="badge badge-soon">Informe forense</span>
+            </div>
+            <div class="dataset-stats">
+              <span class="badge badge-tech">500 nodos</span>
+              <span class="badge badge-tech">25 bloques</span>
+              <span class="badge badge-tech">2.492 transacciones</span>
+            </div>
+            <p class="dataset-desc">
+              Conjunto principal del incidente <em>NovaSwap</em> sobre el que se generan las evidencias finales y el informe <code>docs/acta_acusacion_forense.md</code>.
+            </p>
+            <ul class="dataset-files">
+              <li>
+                <a href="datos/reto2/data_forense/nodos_carteras.csv" download class="dataset-file-link">
+                  <span>nodos_carteras.csv</span>
+                  <span class="dataset-file-meta">14,0 KB · ⬇</span>
+                </a>
+              </li>
+              <li>
+                <a href="datos/reto2/data_forense/bloques_transacciones.json" download class="dataset-file-link">
+                  <span>bloques_transacciones.json</span>
+                  <span class="dataset-file-meta">633 KB · ⬇</span>
+                </a>
+              </li>
+            </ul>
+            <div class="dataset-actions">
+              <a href="datos/reto2/data_forense.zip" download class="btn btn-primary btn-sm">⬇ Descargar data_forense.zip</a>
+            </div>
+          </div>
+        </div>
+
+        <details class="ra-criteria" style="margin-top: 1.25rem;">
+          <summary>Ver contenido de <code>solucion_test.json</code> <span class="ra-criteria-chevron" aria-hidden="true">▾</span></summary>
+          <pre><code>{
+  "dataset": "data_test",
+  "total_nodos": 39,
+  "total_transacciones": 61,
+  "ciclo_esperado": {
+    "ruta": [
+      "W_CICLO_A",
+      "W_CICLO_B",
+      "W_CICLO_C",
+      "W_CICLO_D",
+      "W_CICLO_A"
+    ],
+    "saltos": 4
+  },
+  "smurfing_esperado": {
+    "origen": "W_SMURF_SRC",
+    "destino": "W_SMURF_DST",
+    "num_mulas": 6,
+    "mulas": [
+      "W_MULA_01",
+      "W_MULA_02",
+      "W_MULA_03",
+      "W_MULA_04",
+      "W_MULA_05",
+      "W_MULA_06"
+    ]
+  },
+  "ruta_no_kyc_esperada": {
+    "origen": "W_SMURF_DST",
+    "destino_exchange": "EX_NOKYC_1",
+    "camino": [
+      "W_SMURF_DST",
+      "W_CICLO_B",
+      "EX_NOKYC_1"
+    ]
+  },
+  "peeling_chain_esperada": {
+    "cadena_principales": [
+      "W_PEEL_1",
+      "W_PEEL_2",
+      "W_PEEL_3",
+      "W_PEEL_4",
+      "W_PEEL_5"
+    ],
+    "exchange_destino": "EX_NOKYC_1",
+    "fraccion_desvio_aprox": 0.1,
+    "fraccion_avance_aprox": 0.89
+  },
+  "nodos_puente_candidatos_h1": [
+    "W_CICLO_B",
+    "W_CICLO_C",
+    "W_SMURF_DST",
+    "W_PEEL_2",
+    "W_PEEL_3",
+    "W_PEEL_4"
+  ]
+}</code></pre>
+        </details>
+
+        <figure class="figure-card">
+          <img src="assets/img/reto2/grafo_data_test.png" alt="Grafo de prueba data_test (39 nodos y 61 transacciones) y patrones esperados en solucion_test.json">
+          <figcaption class="figure-caption">Mapa visual del conjunto de pruebas <code>data_test/</code> (39 nodos, 61 transacciones) y patrones objetivo incluidos en <code>solucion_test.json</code> (clic para ampliar).</figcaption>
+        </figure>
+      </section>
+
+      <!-- 11. Contenidos y Apuntes asociados -->
       <section class="content-block" id="apuntes">
-        <h2><span class="sec-num">10</span> Contenidos y apuntes asociados</h2>
-        <p>Apuntes teóricos, notebook de práctica con Neo4j y presentaciones de apoyo para el Reto 2:</p>
+        <h2><span class="sec-num">11</span> Contenidos y apuntes asociados</h2>
+        <p>Apuntes teóricos y notebook de práctica con Neo4j para el Reto 2:</p>
         <div class="apuntes-list">
           <div class="apunte-item">
             <div class="apunte-info">
@@ -342,10 +490,6 @@
               </div>
             </div>
             <div class="apunte-actions">
-              <div class="apunte-extras">
-                <a href="apuntes/reto2/01_grafos_gemini.pptx" download class="btn btn-outline btn-sm">⬇ PPTX (Gemini)</a>
-                <a href="apuntes/reto2/01_grafos_sonet.pptx" download class="btn btn-outline btn-sm">⬇ PPTX (Sonnet)</a>
-              </div>
               <a href="apuntes/reto2/01_grafos.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
             </div>
           </div>
@@ -360,7 +504,6 @@
             <div class="apunte-actions">
               <div class="apunte-extras">
                 <a href="apuntes/reto2/02_neo4j.ipynb" download class="btn btn-outline btn-sm">⬇ .ipynb</a>
-                <a href="apuntes/reto2/02_neo4j.pptx" download class="btn btn-outline btn-sm">⬇ .pptx</a>
               </div>
               <a href="apuntes/reto2/02_neo4j.html" class="btn btn-primary btn-sm apunte-primary">Leer apunte</a>
             </div>

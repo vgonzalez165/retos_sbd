@@ -772,6 +772,7 @@ body[data-theme="reto2"] .badge-active {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
+  align-items: start;
   margin-bottom: 2.25rem;
 }
 
@@ -802,6 +803,204 @@ body[data-theme="reto2"] .badge-active {
   font-size: 0.92rem;
   color: var(--text-secondary);
   margin: 0 0 0.85rem;
+}
+
+.ra-criteria {
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.7rem;
+}
+
+.ra-criteria summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+  padding: 0.15rem 0;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease;
+}
+
+.ra-criteria summary::-webkit-details-marker {
+  display: none;
+}
+
+.ra-criteria summary:hover,
+.ra-criteria[open] summary {
+  color: var(--accent);
+}
+
+.ra-criteria summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.ra-criteria-chevron {
+  display: inline-flex;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.ra-criteria[open] .ra-criteria-chevron {
+  transform: rotate(180deg);
+}
+
+.ra-criteria-list {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ra-criteria-list li {
+  display: grid;
+  grid-template-columns: 1.55rem 1fr;
+  gap: 0.35rem;
+  align-items: baseline;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ra-criteria-list .ce-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+/* RA & Evaluation Criteria Tooltips */
+.has-ra-tooltip {
+  cursor: help;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.badge-ra.has-ra-tooltip:hover,
+.badge-ra.has-ra-tooltip:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  outline: none;
+}
+
+.meta-pill.has-ra-tooltip:hover,
+.meta-pill.has-ra-tooltip:focus-visible {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(15, 23, 42, 0.85);
+  outline: none;
+}
+
+code.has-ra-tooltip {
+  border-bottom: 1px dotted var(--accent);
+}
+
+code.has-ra-tooltip:hover,
+code.has-ra-tooltip:focus-visible {
+  background: var(--accent-soft);
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
+.ra-tooltip {
+  --tooltip-accent: #a5b4fc;
+  position: fixed;
+  z-index: 900;
+  max-width: min(430px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 18px 40px -10px rgba(2, 6, 23, 0.48);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  visibility: hidden;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+body[data-theme="reto1"] .ra-tooltip {
+  --tooltip-accent: #38bdf8;
+}
+
+body[data-theme="reto2"] .ra-tooltip {
+  --tooltip-accent: #34d399;
+  background: #111c33;
+  border-color: var(--accent-border);
+}
+
+body[data-theme="reto3"] .ra-tooltip {
+  --tooltip-accent: #fb923c;
+}
+
+body[data-theme="reto4"] .ra-tooltip {
+  --tooltip-accent: #c4b5fd;
+}
+
+.ra-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.ra-tooltip-header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--tooltip-accent);
+  margin-bottom: 0.35rem;
+}
+
+.ra-tooltip-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #cbd5e1;
+}
+
+.ra-tooltip-list {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0.55rem 0 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.ra-tooltip-header + .ra-tooltip-list {
+  margin-top: 0.4rem;
+}
+
+.ra-tooltip-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem;
+  align-items: baseline;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #f1f5f9;
+}
+
+.ra-tooltip-code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--tooltip-accent);
+  white-space: nowrap;
 }
 
 /* Tables */
@@ -1100,6 +1299,91 @@ tbody tr:hover {
 .mini-card p {
   margin: 0;
   font-size: 0.9rem;
+}
+
+/* Dataset Cards */
+.dataset-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  gap: 0.75rem;
+}
+
+.dataset-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.dataset-card-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+.dataset-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.dataset-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.dataset-files {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dataset-file-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.dataset-file-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dataset-file-meta {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.dataset-actions {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.dataset-actions .btn {
+  width: 100%;
 }
 
 /* Weighting Bars (Evaluation) */
@@ -1530,7 +1814,8 @@ tbody tr:hover {
   .toc-sidebar,
   .hero-actions,
   .challenge-pager,
-  .copy-btn {
+  .copy-btn,
+  .ra-tooltip {
     display: none !important;
   }
   body {

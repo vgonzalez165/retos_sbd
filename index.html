@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistemas de Big Data — Portal de Retos | IES San Andrés</title>
   <meta name="description" content="Portal de retos prácticos del módulo Sistemas de Big Data (5074) del Curso de Especialización en Inteligencia Artificial y Big Data en el IES San Andrés de Villabalter.">
-  <link rel="icon" type="image/png" href="assets/img/logo-ies-san-andres.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon-sbd.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -208,13 +208,14 @@
             <div class="challenge-ut">UT04 · Procesamiento distribuido y streaming de datos</div>
             <h3>Arquitectura de Ingesta y Procesamiento en Streaming a Gran Escala</h3>
             <p>
-              Diseño de pipelines de procesamiento distribuido y eventos en flujo continuo para ingesta masiva, agregaciones por ventanas temporales y almacenamiento analítico escalable en entornos Big Data.
+              Diseño de pipelines de procesamiento distribuido y eventos en flujo continuo sobre clústeres redundantes, evaluando eficiencia, escalabilidad y criterios de coste y calidad en entornos Big Data.
             </p>
             <div class="tag-row">
-              <span class="badge badge-ra">RA2: c, d</span>
-              <span class="badge badge-ra">RA3: c, f</span>
+              <span class="badge badge-ra">RA1: g</span>
+              <span class="badge badge-ra">RA3: c</span>
+              <span class="badge badge-ra">RA4: c, d</span>
               <span class="badge badge-tech">Streaming</span>
-              <span class="badge badge-tech">Procesamiento Distribuido</span>
+              <span class="badge badge-tech">Clúster Distribuido</span>
               <span class="badge badge-tech">Docker</span>
             </div>
             <div class="challenge-card-footer">
@@ -240,8 +241,8 @@
               Explotación visual y toma de decisiones basada en datos: cruce multidimensional de variables, diseño de cuadros de mando interactivos, indicadores clave (KPI) y presentación ejecutiva de resultados.
             </p>
             <div class="tag-row">
-              <span class="badge badge-ra">RA2: a, b, c, d</span>
-              <span class="badge badge-ra">RA4: b, c, d</span>
+              <span class="badge badge-ra">RA2: a, b, c</span>
+              <span class="badge badge-ra">RA4: b, f</span>
               <span class="badge badge-tech">Dashboards</span>
               <span class="badge badge-tech">Visualización</span>
               <span class="badge badge-tech">BI</span>
@@ -273,30 +274,73 @@
         <div class="ra-card">
           <div class="ra-card-head">
             <span class="ra-title">RA1 · Técnicas de análisis e integración</span>
-            <span class="badge badge-ra">Retos 1 y 2</span>
+            <span class="badge badge-ra">Retos 1, 2 y 3</span>
           </div>
-          <p>Aplica técnicas de análisis de datos que integran, procesan y analizan la información, adaptando e implementando sistemas que las utilicen (fuentes heterogéneas, estructuras complejas y arquitecturas NoSQL).</p>
+          <p>Aplica técnicas de análisis de datos que integran, procesan y analizan la información, adaptando e implementando sistemas que las utilicen.</p>
+          <details class="ra-criteria">
+            <summary>Criterios de evaluación (7) <span class="ra-criteria-chevron" aria-hidden="true">▾</span></summary>
+            <ul class="ra-criteria-list">
+              <li><span class="ce-code">a)</span><span>Se han identificado conceptos básicos de matemática discreta, lógica algorítmica y complejidad computacional, y su aplicación para el tratamiento automático de la información por medio de sistemas computacionales.</span></li>
+              <li><span class="ce-code">b)</span><span>Se ha extraído de forma automática información y conocimiento a partir de grandes volúmenes de datos.</span></li>
+              <li><span class="ce-code">c)</span><span>Se han combinado diferentes fuentes y tipos de datos.</span></li>
+              <li><span class="ce-code">d)</span><span>Se ha construido un conjunto de datos complejos y se han relacionado entre sí.</span></li>
+              <li><span class="ce-code">e)</span><span>Se han establecido objetivos y prioridades, secuenciación y organización del tiempo de realización.</span></li>
+              <li><span class="ce-code">f)</span><span>Se han seleccionado e integrado sistemas de información que satisfacen las necesidades del problema.</span></li>
+              <li><span class="ce-code">g)</span><span>Se han determinado criterios de coste y calidad necesarios para la eficacia y eficiencia de la implementación de un sistema Big Data.</span></li>
+            </ul>
+          </details>
         </div>
         <div class="ra-card">
           <div class="ra-card-head">
             <span class="ra-title">RA2 · Cuadros de mando y entornos computacionales</span>
-            <span class="badge badge-ra">Retos 3 y 4</span>
+            <span class="badge badge-ra">Reto 4 + compl.</span>
           </div>
-          <p>Configura cuadros de mando en diferentes entornos computacionales usando técnicas de análisis de datos, cruce de variables y representación orientada a la toma de decisiones.</p>
+          <p>Configura cuadros de mando en diferentes entornos computacionales usando técnicas de análisis de datos.</p>
+          <details class="ra-criteria">
+            <summary>Criterios de evaluación (5) <span class="ra-criteria-chevron" aria-hidden="true">▾</span></summary>
+            <ul class="ra-criteria-list">
+              <li><span class="ce-code">a)</span><span>Se han clasificado diferentes librerías e implementaciones de las técnicas de representación de la información.</span></li>
+              <li><span class="ce-code">b)</span><span>Se ha cruzado información sobre el objetivo a conseguir y la naturaleza de los datos.</span></li>
+              <li><span class="ce-code">c)</span><span>Se ha realizado un cuadro de mandos utilizando técnicas sencillas.</span></li>
+              <li><span class="ce-code">d)</span><span>Se han utilizado técnicas predictivas complejas para anticiparse a lo que ocurra.</span></li>
+              <li><span class="ce-code">e)</span><span>Se ha evaluado el impacto del análisis de datos en la consecución de los objetivos propuestos.</span></li>
+            </ul>
+          </details>
         </div>
         <div class="ra-card">
           <div class="ra-card-head">
             <span class="ra-title">RA3 · Gestión y almacenamiento de grandes conjuntos</span>
             <span class="badge badge-ra">Retos 1, 2 y 3</span>
           </div>
-          <p>Gestiona y almacena datos facilitando la búsqueda de respuestas en grandes conjuntos de datos: persistencia políglota, optimización de consultas, contenerización y cumplimiento normativo/seguridad.</p>
+          <p>Gestiona y almacena datos facilitando la búsqueda de respuestas en grandes conjuntos de datos.</p>
+          <details class="ra-criteria">
+            <summary>Criterios de evaluación (5) <span class="ra-criteria-chevron" aria-hidden="true">▾</span></summary>
+            <ul class="ra-criteria-list">
+              <li><span class="ce-code">a)</span><span>Se han extraído y almacenado datos de diversas fuentes, para ser tratados en distintos escenarios.</span></li>
+              <li><span class="ce-code">b)</span><span>Se ha fijado el objetivo de extraer valor de los datos para lo que es necesario contar con tecnologías eficientes.</span></li>
+              <li><span class="ce-code">c)</span><span>Se ha comprobado que la revolución digital exige poder almacenar y procesar ingentes cantidades de datos de distinto tipo y descubrir su valor.</span></li>
+              <li><span class="ce-code">d)</span><span>Se han desarrollado sistemas de gestión, almacenamiento y procesamiento de grandes volúmenes de datos de manera eficiente y segura, teniendo en cuenta la normativa existente.</span></li>
+              <li><span class="ce-code">e)</span><span>Se han utilizado habilidades científicas en entornos de trabajo multidisciplinares.</span></li>
+            </ul>
+          </details>
         </div>
         <div class="ra-card">
           <div class="ra-card-head">
             <span class="ra-title">RA4 · Herramientas de visualización de datos</span>
-            <span class="badge badge-ra">Retos 2 y 4</span>
+            <span class="badge badge-ra">Retos 2, 3 y 4</span>
           </div>
-          <p>Aplica herramientas para la visualización de datos utilizadas en las soluciones Big Data, facilitando las tareas de análisis, interpretación topológica y presentación de resultados.</p>
+          <p>Aplica herramientas para la visualización de datos utilizadas en las soluciones Big Data facilitando las tareas de análisis y presentación de resultados.</p>
+          <details class="ra-criteria">
+            <summary>Criterios de evaluación (6) <span class="ra-criteria-chevron" aria-hidden="true">▾</span></summary>
+            <ul class="ra-criteria-list">
+              <li><span class="ce-code">a)</span><span>Se han examinado distintos escenarios y tipologías de datos no estructurados.</span></li>
+              <li><span class="ce-code">b)</span><span>Se ha implantado la aplicación de la BI (Business Intelligence) para la extracción de valor.</span></li>
+              <li><span class="ce-code">c)</span><span>Se ha reconocido la importancia de almacenar grandes volúmenes de datos de forma distribuida y redundante en un clúster de máquinas.</span></li>
+              <li><span class="ce-code">d)</span><span>Se han determinado las diferencias en el entorno de aplicaciones relacionadas que facilitan el procesamiento de datos de manera rápida, eficiente y eficaz.</span></li>
+              <li><span class="ce-code">e)</span><span>Se ha comprobado la manera de programar y procesar automáticamente la estructura de datos.</span></li>
+              <li><span class="ce-code">f)</span><span>Se han valorado las diferentes formas de visualizar los datos que nos interese representar gráficamente, facilitando así las tareas de análisis y presentación de resultados.</span></li>
+            </ul>
+          </details>
         </div>
       </div>
 
@@ -343,15 +387,16 @@
               <td><code>RA1.a</code> <code>RA1.b</code> <code>RA1.e</code><br><code>RA3.e</code><br><code>RA4.a</code> <code>RA4.e</code></td>
               <td>Modelado de grafos de propiedades en Neo4j, carga por lotes (<code>UNWIND</code>), consultas topológicas en Cypher, métricas de centralidad en NetworkX y visualización forense.</td>
             </tr>
-            <tr data-ra="RA2 RA3">
+            <tr data-ra="RA1 RA3 RA4">
               <td><strong><a href="reto3.html">Reto 3: Streaming Distribuido</a></strong> <span class="badge badge-soon">Previsto</span></td>
               <td>UT04. Procesamiento distribuido y streaming</td>
               <td>
-                <span class="badge badge-ra">RA2</span>
+                <span class="badge badge-ra">RA1</span>
                 <span class="badge badge-ra">RA3</span>
+                <span class="badge badge-ra">RA4</span>
               </td>
-              <td><code>RA2.c</code> <code>RA2.d</code><br><code>RA3.c</code> <code>RA3.f</code></td>
-              <td>Ingesta de eventos en flujo continuo, procesamiento distribuido, almacenamiento escalable y monitorización de métricas operativas en tiempo real.</td>
+              <td><code>RA1.g</code><br><code>RA3.c</code><br><code>RA4.c</code> <code>RA4.d</code></td>
+              <td>Ingesta de eventos en flujo continuo, almacenamiento distribuido y redundante en clúster, herramientas de procesamiento eficiente y evaluación de criterios de coste y calidad Big Data.</td>
             </tr>
             <tr data-ra="RA2 RA4">
               <td><strong><a href="reto4.html">Reto 4: Observatorio BI y Dashboards</a></strong> <span class="badge badge-soon">Previsto</span></td>
@@ -360,8 +405,17 @@
                 <span class="badge badge-ra">RA2</span>
                 <span class="badge badge-ra">RA4</span>
               </td>
-              <td><code>RA2.a</code> <code>RA2.b</code> <code>RA2.c</code> <code>RA2.d</code><br><code>RA4.b</code> <code>RA4.c</code> <code>RA4.d</code></td>
-              <td>Configuración de cuadros de mando interactivos, cruce multivariable de indicadores, librerías y herramientas de visualización Big Data y presentación de resultados.</td>
+              <td><code>RA2.a</code> <code>RA2.b</code> <code>RA2.c</code><br><code>RA4.b</code> <code>RA4.f</code></td>
+              <td>Clasificación de librerías de representación, cruce de variables según objetivo y naturaleza de los datos, cuadros de mando interactivos, implantación de BI y presentación visual de resultados.</td>
+            </tr>
+            <tr data-ra="RA2">
+              <td><strong>Fuera de los retos</strong> <span class="badge badge-tech">Complementario</span></td>
+              <td>Actividades complementarias del módulo</td>
+              <td>
+                <span class="badge badge-ra">RA2</span>
+              </td>
+              <td><code>RA2.d</code> <code>RA2.e</code></td>
+              <td>Aplicación de técnicas predictivas complejas para anticipar escenarios y evaluación del impacto del análisis de datos en la consecución de objetivos.</td>
             </tr>
           </tbody>
         </table>
